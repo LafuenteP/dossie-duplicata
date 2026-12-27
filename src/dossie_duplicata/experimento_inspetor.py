@@ -12,13 +12,14 @@ from dossie_duplicata.agente import MODELO
 from dossie_duplicata.avaliacao import PASTA_RESULTADOS, RAIZ
 from dossie_duplicata.avaliacao_canhoto import NotaCampo, achar_foto
 from dossie_duplicata.inspetor import (
+    MODELO_INSPETOR,
     VERSAO_PROMPT_INSPETOR,
     inspecionar,
     merece_duvida,
     mostrar_foto_ao_inspetor,
 )
 
-MODELOS = (MODELO, "gemini-3.6-flash")
+MODELOS = (MODELO, MODELO_INSPETOR)
 
 
 def examinar(fotos: list[dict], modelo: str) -> list[dict]:

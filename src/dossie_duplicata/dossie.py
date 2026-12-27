@@ -2,14 +2,19 @@
 
 import argparse
 import json
+from base64 import b64encode
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from decimal import Decimal
+from hashlib import sha256
 from pathlib import Path
 
 from jinja2 import Environment, PackageLoader
 
 from dossie_duplicata.agente import MODELO, VERSAO_PROMPT, ler_anotacao, perguntar_ao_gemini
+from dossie_duplicata.canhoto import VERSAO_PROMPT_CANHOTO, RegistroCanhoto
+from dossie_duplicata.imagem import reduzir
+from dossie_duplicata.inspetor import MODELO_INSPETOR, VERSAO_PROMPT_INSPETOR
 from dossie_duplicata.modelos import (
     Caso,
     LeituraAnotacao,
@@ -258,7 +263,12 @@ def montar_alertas(caso: Caso, leitura: LeituraAnotacao | None, prazo: SituacaoP
     return alertas
 
 
-def gerar_html(caso: Caso, hoje: date, leitura: LeituraAnotacao | None) -> str:
+def gerar_html(
+    caso: Caso,
+    hoje: date,
+    leitura: LeituraAnotacao | None,
+    canhoto: RegistroCanhoto | None = None,
+) -> str:
     """Monta a página do dossiê de um caso."""
     recomendacao = recomendar(caso, hoje, leitura)
     dias = dias_para_recusa(caso.duplicata.data_apresentacao, hoje)
@@ -292,6 +302,8 @@ def gerar_html(caso: Caso, hoje: date, leitura: LeituraAnotacao | None) -> str:
         opcoes=list(NOME_RECOMENDACAO.values()),
         modelo=MODELO,
         versao_prompt=VERSAO_PROMPT,
+        canhoto=canhoto,
+        foto=canhoto and b64encode(reduzir(canhoto.foto)).decode("ascii"),
     )
 
 
@@ -317,11 +329,17 @@ def prazo_por_extenso(dias: int) -> str:
     return "1 dia" if dias == 1 else f"{dias} dias"
 
 
-def salvar(caso: Caso, hoje: date, leitura: LeituraAnotacao | None, pasta: Path) -> Path:
+def salvar(
+    caso: Caso,
+    hoje: date,
+    leitura: LeituraAnotacao | None,
+    pasta: Path,
+    canhoto: RegistroCanhoto | None = None,
+) -> Path:
     """Grava a página e, ao lado, um JSON com os dados usados. Devolve o caminho da página."""
     pasta.mkdir(exist_ok=True)
     pagina = pasta / f"{caso.duplicata.numero}.html"
-    pagina.write_text(gerar_html(caso, hoje, leitura), encoding="utf-8")
+    pagina.write_text(gerar_html(caso, hoje, leitura, canhoto), encoding="utf-8")
     # Cópia dos dados usados: se o original mudar, dá para saber no que a sugestão se baseou.
     registro = {
         "gerado_em": datetime.now().isoformat(timespec="seconds"),
@@ -332,6 +350,20 @@ def salvar(caso: Caso, hoje: date, leitura: LeituraAnotacao | None, pasta: Path)
         "modelo": MODELO,
         "versao_prompt": VERSAO_PROMPT,
     }
+    if canhoto:
+        registro["canhoto"] = {
+            "foto": canhoto.foto.name,
+            "sha256_da_foto": sha256(canhoto.foto.read_bytes()).hexdigest(),
+            "lido": canhoto.lido.model_dump(mode="json"),
+            "confirmado": canhoto.confirmado.model_dump(mode="json"),
+            "duvidas": canhoto.duvidas,
+            "quem_conferiu": canhoto.quem,
+            "vale_como_ressalva": canhoto.vale_como_ressalva,
+            "motivo": canhoto.motivo,
+            "versao_prompt_canhoto": VERSAO_PROMPT_CANHOTO,
+            "modelo_inspetor": MODELO_INSPETOR,
+            "versao_prompt_inspetor": VERSAO_PROMPT_INSPETOR,
+        }
     texto = json.dumps(registro, ensure_ascii=False, indent=2)
     pagina.with_suffix(".json").write_text(texto, encoding="utf-8")
     return pagina

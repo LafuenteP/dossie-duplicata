@@ -2,6 +2,7 @@
 
 import sys
 from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 
 from google.genai import types
@@ -40,6 +41,19 @@ class LeituraCanhoto(Documento):
     pedido: str | None = None
     quantidade_recebida: int | None = Field(default=None, ge=0)
     observacao: str | None = None
+
+
+@dataclass(frozen=True)
+class RegistroCanhoto:
+    """O que se fez com a foto: o que o LLM leu, o que a pessoa confirmou e no que deu."""
+
+    foto: Path
+    lido: LeituraCanhoto
+    confirmado: LeituraCanhoto
+    duvidas: tuple[str, ...]
+    quem: str
+    vale_como_ressalva: bool
+    motivo: str
 
 
 def copiar_canhoto(foto: Imagem, perguntar: Callable[[Imagem], str]) -> LeituraCanhoto | None:

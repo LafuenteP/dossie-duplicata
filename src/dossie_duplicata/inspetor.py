@@ -10,11 +10,13 @@ from pathlib import Path
 from google.genai import types
 from pydantic import ValidationError
 
-from dossie_duplicata.agente import MODELO, TENTATIVAS, chamar_gemini
+from dossie_duplicata.agente import TENTATIVAS, chamar_gemini
 from dossie_duplicata.canhoto import tipo_da_foto
 from dossie_duplicata.modelos import Documento
 
 VERSAO_PROMPT_INSPETOR = "1"
+# O modelo leve pegou metade dos erros de leitura no ajuste; este pegou todos.
+MODELO_INSPETOR = "gemini-3.6-flash"
 
 INSTRUCOES_INSPETOR = """
 Você examina a letra em um comprovante de entrega fotografado. Outra pessoa já leu os números.
@@ -72,7 +74,7 @@ def so_algarismos(valor: str | int | None) -> str:
     return "".join(caractere for caractere in str(valor) if caractere.isdigit())
 
 
-def mostrar_foto_ao_inspetor(foto: Path, modelo: str = MODELO) -> str:
+def mostrar_foto_ao_inspetor(foto: Path, modelo: str = MODELO_INSPETOR) -> str:
     """Envia a foto com a pergunta do inspetor e devolve a resposta, ainda sem validar."""
     tipo = tipo_da_foto(foto)
     imagem = types.Part.from_bytes(data=foto.read_bytes(), mime_type=tipo)

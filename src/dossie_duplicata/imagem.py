@@ -24,6 +24,13 @@ def afiar(foto: Path) -> bytes:
     return em_jpeg(imagem.filter(ImageFilter.UnsharpMask(radius=3, percent=180, threshold=2)))
 
 
+def reduzir(foto: Path, largura: int = 1000) -> bytes:
+    """Diminui a foto para caber na página do dossiê."""
+    imagem = ImageOps.exif_transpose(Image.open(foto)).convert("RGB")
+    imagem.thumbnail((largura, largura))
+    return em_jpeg(imagem)
+
+
 def em_jpeg(imagem: Image.Image) -> bytes:
     """Converte a imagem para os bytes de um arquivo JPG."""
     saida = BytesIO()

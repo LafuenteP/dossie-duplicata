@@ -22,6 +22,7 @@
   .atencao td, mark { font-weight: 600; }
   .apoio, footer { color: #555b64; }
   ul { margin: 0; padding: 8px 12px 8px 30px; background: #ffe9a8; color: #4a3200; border-top: 1px solid #b9bec5; }
+  img { display: block; max-width: 100%; border: 1px solid #b9bec5; }
   .curto { white-space: nowrap; }
   .opcao { display: inline-block; margin-right: 24px; }
   .preencher td { height: 64px; vertical-align: top; color: #555b64; }
@@ -83,6 +84,27 @@
     {% if caso.recebimento.quantidade_avariada is none %}não registrada
     {% else %}{{ caso.recebimento.quantidade_avariada }}{% endif %}{% endif %}
   </div>
+
+  {% if canhoto %}
+  <h2>Foto do canhoto</h2>
+  <div class="texto">
+    <img src="data:image/jpeg;base64,{{ foto }}" alt="Canhoto preenchido à mão">
+  </div>
+  <table>
+    <tr><th scope="col">Campo</th><th scope="col">Lido na foto</th><th scope="col">Conferido</th></tr>
+    {% for nome, campo in [("Pedido", "pedido"), ("Quantidade recebida", "quantidade_recebida"), ("Observação", "observacao")] %}
+    {% set lido = canhoto.lido[campo] %}{% set certo = canhoto.confirmado[campo] %}
+    <tr>
+      <td>{{ nome }}</td><td>{{ "não deu para ler" if lido is none else lido }}</td>
+      <td{% if lido != certo %} class="atencao"{% endif %}>{{ "–" if certo is none else certo }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <div class="texto">
+    Vale como ressalva: <strong>{{ "sim" if canhoto.vale_como_ressalva else "não" }}</strong>. {{ canhoto.motivo }}<br>
+    <span class="apoio">Quem conferiu: {{ canhoto.quem }}. A observação foi copiada pelo sistema: compare com a foto.</span>
+  </div>
+  {% endif %}
 
   {% if provas %}
   <h2>Provas e documentos</h2>

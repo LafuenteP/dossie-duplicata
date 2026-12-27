@@ -112,7 +112,10 @@ def contradicao(caso: Caso, leitura: LeituraAnotacao | None) -> str | None:
         return "A anotação indica avaria, mas foi registrada avaria zero."
     contagem_bate = caso.nota and caso.recebimento.quantidade_recebida >= caso.nota.quantidade
     if leitura.problema == Problema.FALTA and contagem_bate:
-        return "A anotação indica falta, mas a quantidade recebida bate com a nota."
+        return (
+            "A anotação indica falta, mas a quantidade recebida bate com a nota. "
+            "Confira também se falta conteúdo dentro das caixas."
+        )
     return None
 
 
