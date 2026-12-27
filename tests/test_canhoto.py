@@ -1,0 +1,77 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from dossie_duplicata import avaliacao_canhoto
+from dossie_duplicata.avaliacao import Grupo
+from dossie_duplicata.avaliacao_canhoto import (
+    NotaCampo,
+    achar_foto,
+    carregar_gabarito,
+    dar_nota,
+    semelhanca,
+)
+from dossie_duplicata.canhoto import copiar_canhoto, mostrar_foto_ao_gemini
+from dossie_duplicata.modelos import Problema
+
+FOTO = Path("qualquer.jpg")
+BOA = json.dumps({"pedido": "P-271", "quantidade_recebida": 63, "observacao": "faltou 17 cx"})
+
+
+def llm_falso(*respostas):
+    """Finge ser o LLM: devolve as respostas na ordem, sem usar a internet."""
+    fila = list(respostas)
+    return lambda foto: fila.pop(0)
+
+
+def test_copia_os_tres_campos():
+    copia = copiar_canhoto(FOTO, llm_falso(BOA))
+    assert (copia.pedido, copia.quantidade_recebida) == ("P-271", 63)
+    assert copia.observacao == "faltou 17 cx"
+
+
+def test_campo_ilegivel_fica_vazio():
+    copia = copiar_canhoto(FOTO, llm_falso(json.dumps({"pedido": "P-271"})))
+    assert copia.quantidade_recebida is None
+
+
+def test_duas_respostas_invalidas_vao_para_uma_pessoa():
+    assert copiar_canhoto(FOTO, llm_falso("não li", "[]")) is None
+
+
+def test_formato_de_foto_desconhecido_da_erro_claro():
+    with pytest.raises(ValueError, match="Use JPG ou PNG"):
+        mostrar_foto_ao_gemini(Path("canhoto.heic"))
+
+
+def test_numero_errado_e_diferente_de_vazio():
+    assert dar_nota(63, 63) == NotaCampo.CERTO
+    assert dar_nota("p - 271", "P-271") == NotaCampo.CERTO
+    assert dar_nota(None, 63) == NotaCampo.VAZIO
+    assert dar_nota(62, 63) == NotaCampo.ERRADO
+
+
+def test_semelhanca_vai_de_zero_a_um():
+    assert semelhanca("Tudo ok!", "tudo ok!") == 1
+    assert semelhanca(None, "tudo ok!") == 0
+
+
+def test_gabarito_pula_o_que_falta_preencher(tmp_path, monkeypatch):
+    monkeypatch.setattr(avaliacao_canhoto, "PASTA_FOTOS", tmp_path)
+    (tmp_path / "ajuste").mkdir()
+    (tmp_path / "ajuste" / "gabarito.txt").write_text(
+        "# comentário\nB1 | P-271 | 63 | faltou | falta\nB2 | P-208 | 150 | ESCREVA AQUI | nenhum\n",
+        encoding="utf-8",
+    )
+    [unico] = carregar_gabarito(Grupo.AJUSTE)
+    assert (unico.canhoto, unico.quantidade, unico.problema) == ("B1", 63, Problema.FALTA)
+
+
+def test_acha_a_foto_sem_ligar_para_maiusculas(tmp_path, monkeypatch):
+    monkeypatch.setattr(avaliacao_canhoto, "PASTA_FOTOS", tmp_path)
+    (tmp_path / "B").mkdir()
+    (tmp_path / "B" / "B1_Boa.jpg").touch()
+    assert achar_foto("B1", "boa").name == "B1_Boa.jpg"
+    assert achar_foto("B1", "ruim") is None
+    assert achar_foto("D1", "boa") is None

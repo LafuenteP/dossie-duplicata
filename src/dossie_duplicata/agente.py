@@ -6,7 +6,7 @@ from collections.abc import Callable
 
 from dotenv import load_dotenv
 from google import genai
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from dossie_duplicata.modelos import LeituraAnotacao, Problema
 
@@ -70,6 +70,11 @@ def evidencia_existe(leitura: LeituraAnotacao, anotacao: str) -> bool:
 
 def perguntar_ao_gemini(anotacao: str) -> str:
     """Envia a anotação ao Gemini e devolve o texto da resposta, ainda sem validar."""
+    return chamar_gemini(f"Anotação do recebimento:\n{anotacao}", INSTRUCOES, LeituraAnotacao)
+
+
+def chamar_gemini(conteudo: str | list, instrucoes: str, formato: type[BaseModel]) -> str:
+    """Faz uma chamada ao Gemini pedindo a resposta em JSON, no formato indicado."""
     load_dotenv()
     chave = os.environ.get("GEMINI_API_KEY")
     if not chave:
@@ -79,11 +84,11 @@ def perguntar_ao_gemini(anotacao: str) -> str:
     with genai.Client(api_key=chave, http_options=opcoes) as cliente:
         resposta = cliente.models.generate_content(
             model=MODELO,
-            contents=f"Anotação do recebimento:\n{anotacao}",
+            contents=conteudo,
             config={
-                "system_instruction": INSTRUCOES,
+                "system_instruction": instrucoes,
                 "response_mime_type": "application/json",
-                "response_json_schema": LeituraAnotacao.model_json_schema(),
+                "response_json_schema": formato.model_json_schema(),
             },
         )
     return resposta.text or ""
