@@ -58,6 +58,8 @@ SEM_VALOR = "–"
 
 @dataclass(frozen=True)
 class LinhaComparacao:
+    """Uma linha da tabela que põe os documentos lado a lado."""
+
     item: str
     pedido: str
     nota: str
@@ -69,16 +71,23 @@ class LinhaComparacao:
 
 @dataclass(frozen=True)
 class LinhaProva:
+    """Uma prova ou documento: se existe e, se falta, a quem pedir."""
+
     prova: str
     situacao: str
     pedir_a: str
 
 
 def montar_comparacao(caso: Caso) -> list[LinhaComparacao]:
+    """Monta a tabela com o que diverge e também com o que confere.
+
+    Mostrar o que confere deixa claro que aquilo foi verificado.
+    """
     pedido, nota, recebimento, duplicata = caso.pedido, caso.nota, caso.recebimento, caso.duplicata
     divergencias = {divergencia.tipo: divergencia for divergencia in comparar_documentos(caso)}
 
     def linha(tipo, item, pode_comparar, pedido="", nota="", recebido="", duplicata=""):
+        """Preenche uma linha a partir da divergência daquele tipo, se houver."""
         divergencia = divergencias.get(tipo)
         diferenca = SEM_VALOR
         situacao = "Confere" if pode_comparar else "Falta documento"
@@ -137,6 +146,7 @@ def montar_comparacao(caso: Caso) -> list[LinhaComparacao]:
 
 
 def montar_provas(caso: Caso, problema: Problema) -> list[LinhaProva]:
+    """Lista os documentos que faltam e as provas que o problema exige."""
     linhas = []
     for documento in documentos_faltando(caso):
         linhas.append(LinhaProva(f"Documento: {documento}", "Falta", AREA_DO_DOCUMENTO[documento]))
@@ -174,12 +184,14 @@ def montar_provas(caso: Caso, problema: Problema) -> list[LinhaProva]:
 
 
 def linha_de_prova(prova: str, tem: bool, area: str) -> LinhaProva:
+    """Diz se a prova existe. Só indica a área quando ela falta."""
     if tem:
         return LinhaProva(prova, "Tem", SEM_VALOR)
     return LinhaProva(prova, "Falta", area)
 
 
 def explicar(caso: Caso, leitura: LeituraAnotacao | None, recomendacao: Recomendacao) -> str:
+    """Escreve em uma frase por que o sistema fez a sugestão."""
     problema = problema_na_entrega(caso, leitura)
     if recomendacao == Recomendacao.ACEITAR:
         if ha_algo_errado(caso, leitura):
@@ -205,6 +217,7 @@ def explicar(caso: Caso, leitura: LeituraAnotacao | None, recomendacao: Recomend
 
 
 def montar_alertas(caso: Caso, leitura: LeituraAnotacao | None, prazo: SituacaoPrazo) -> list[str]:
+    """Junta avisos que não mudam a sugestão, mas que a pessoa precisa ver."""
     alertas = []
     if prazo == SituacaoPrazo.URGENTE:
         alertas.append("Prazo de recusa perto do fim.")
@@ -219,6 +232,7 @@ def montar_alertas(caso: Caso, leitura: LeituraAnotacao | None, prazo: SituacaoP
 
 
 def gerar_html(caso: Caso, hoje: date, leitura: LeituraAnotacao | None) -> str:
+    """Monta a página do dossiê de um caso."""
     recomendacao = recomendar(caso, hoje, leitura)
     dias = dias_para_recusa(caso.duplicata.data_apresentacao, hoje)
     prazo = situacao_do_prazo(dias)
@@ -251,6 +265,7 @@ def gerar_html(caso: Caso, hoje: date, leitura: LeituraAnotacao | None) -> str:
 
 
 def em_reais(valor: Decimal) -> str:
+    """Formata o valor no padrão brasileiro: 5000 vira R$ 5.000,00."""
     sinal = "-" if valor < 0 else ""
     texto = f"{abs(valor):,.2f}"
     # O Python escreve 1,234.56; aqui trocamos para 1.234,56.
@@ -258,10 +273,12 @@ def em_reais(valor: Decimal) -> str:
 
 
 def em_data(data: date) -> str:
+    """Formata a data como dia/mês/ano."""
     return data.strftime("%d/%m/%Y")
 
 
 def prazo_por_extenso(dias: int) -> str:
+    """Transforma os dias restantes em texto para o dossiê."""
     if dias < 0:
         return "Vencido"
     if dias == 0:
@@ -270,6 +287,7 @@ def prazo_por_extenso(dias: int) -> str:
 
 
 def salvar(caso: Caso, hoje: date, leitura: LeituraAnotacao | None, pasta: Path) -> Path:
+    """Grava a página e, ao lado, um JSON com os dados usados. Devolve o caminho da página."""
     pasta.mkdir(exist_ok=True)
     pagina = pasta / f"{caso.duplicata.numero}.html"
     pagina.write_text(gerar_html(caso, hoje, leitura), encoding="utf-8")

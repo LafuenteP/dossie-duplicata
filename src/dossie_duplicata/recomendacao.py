@@ -21,6 +21,10 @@ from dossie_duplicata.regras import (
 
 
 def recomendar(caso: Caso, hoje: date, leitura: LeituraAnotacao | None) -> Recomendacao:
+    """Faz as perguntas em ordem. A primeira que resolver define a sugestão.
+
+    `leitura` é None quando ninguém conseguiu ler a anotação.
+    """
     if not ha_algo_errado(caso, leitura):
         return Recomendacao.ACEITAR
 
@@ -95,6 +99,7 @@ def problema_na_entrega(caso: Caso, leitura: LeituraAnotacao | None) -> Problema
 
 
 def provas_suficientes(caso: Caso, problema: Problema) -> bool:
+    """Diz se as provas bastam. Cada problema exige provas diferentes."""
     # Não dá para provar um problema que ninguém entendeu.
     if problema == Problema.INCERTO:
         return False

@@ -59,12 +59,17 @@ def ler_anotacao(anotacao: str, perguntar: Callable[[str], str]) -> LeituraAnota
 
 
 def evidencia_existe(leitura: LeituraAnotacao, anotacao: str) -> bool:
+    """Confere se o trecho citado está mesmo na anotação, letra por letra.
+
+    Garante que o LLM não inventou o trecho, não que ele o entendeu certo.
+    """
     if leitura.problema in (Problema.NENHUM, Problema.INCERTO):
         return True
     return bool(leitura.trecho) and leitura.trecho in anotacao
 
 
 def perguntar_ao_gemini(anotacao: str) -> str:
+    """Envia a anotação ao Gemini e devolve o texto da resposta, ainda sem validar."""
     load_dotenv()
     chave = os.environ.get("GEMINI_API_KEY")
     if not chave:

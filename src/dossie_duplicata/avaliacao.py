@@ -18,6 +18,8 @@ PASTA_RESULTADOS = RAIZ / "resultados"
 
 
 class Dificuldade(str, Enum):
+    """Por que o caso é difícil. Serve para variar o conjunto, não entra na nota."""
+
     FACIL = "facil"
     AMBIGUO = "ambiguo"
     INCOMPLETO = "incompleto"
@@ -25,11 +27,15 @@ class Dificuldade(str, Enum):
 
 
 class Grupo(str, Enum):
+    """Separa o que pode ajustar o prompt do que só mede o resultado."""
+
     AJUSTE = "ajuste"  # pode ser usado para melhorar o prompt
     FINAL = "final"  # só entra na medição final, uma vez
 
 
 class CasoDeTeste(Documento):
+    """Um caso com o gabarito. O sistema recebe `caso` e `hoje`, e nunca vê `esperado`."""
+
     id: int
     grupo: Grupo
     dificuldade: Dificuldade
@@ -41,11 +47,14 @@ class CasoDeTeste(Documento):
 
 
 def carregar_casos(arquivo: Path) -> list[CasoDeTeste]:
+    """Lê e valida todos os casos do arquivo."""
     registros = json.loads(arquivo.read_text(encoding="utf-8"))
     return [CasoDeTeste.model_validate(registro) for registro in registros]
 
 
 class Nota(str, Enum):
+    """O tipo de acerto ou erro, porque nem todo erro custa igual."""
+
     ACERTO = "acerto"
     ERRO_GRAVE = "erro_grave"  # recomendou aceitar ou recusar quando não devia
     REVISAO_DESNECESSARIA = "revisao_desnecessaria"  # só custou o tempo de alguém
@@ -54,6 +63,8 @@ class Nota(str, Enum):
 
 @dataclass(frozen=True)
 class Resultado:
+    """O que o sistema leu e sugeriu em um caso, com a nota."""
+
     teste: CasoDeTeste
     leitura: LeituraAnotacao | None
     recomendado: Recomendacao
@@ -61,6 +72,7 @@ class Resultado:
 
 
 def dar_nota(recomendado: Recomendacao, esperado: Recomendacao) -> Nota:
+    """Compara a sugestão com o gabarito e classifica o erro pelo custo."""
     conclusivas = (Recomendacao.ACEITAR, Recomendacao.RECUSAR)
     if recomendado == esperado:
         return Nota.ACERTO
@@ -74,6 +86,10 @@ def dar_nota(recomendado: Recomendacao, esperado: Recomendacao) -> Nota:
 def avaliar(
     casos: list[CasoDeTeste], ler: Callable[[str], LeituraAnotacao | None]
 ) -> list[Resultado]:
+    """Roda os casos com a função de leitura recebida.
+
+    Receber `ler` como parâmetro permite comparar o LLM com a base sem LLM.
+    """
     resultados = []
     for teste in casos:
         leitura = None
@@ -91,10 +107,12 @@ def ler_sem_llm(anotacao: str) -> LeituraAnotacao:
 
 
 def ler_com_llm(anotacao: str) -> LeituraAnotacao | None:
+    """Lê a anotação com o modelo de verdade. Usa internet."""
     return ler_anotacao(anotacao, perguntar_ao_gemini)
 
 
 def mostrar(titulo: str, resultados: list[Resultado]) -> None:
+    """Escreve na tela o placar e os casos errados."""
     print(f"\n{titulo}: {len(resultados)} casos")
     for nota in Nota:
         quantidade = sum(resultado.nota == nota for resultado in resultados)
@@ -108,6 +126,7 @@ def mostrar(titulo: str, resultados: list[Resultado]) -> None:
 
 
 def salvar(grupo: Grupo, resultados: list[Resultado]) -> Path:
+    """Guarda entrada, leitura, sugestão, modelo e versão do prompt de cada caso."""
     agora = datetime.now()
     registro = {
         "data": agora.isoformat(timespec="seconds"),

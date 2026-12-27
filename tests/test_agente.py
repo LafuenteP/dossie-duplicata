@@ -1,7 +1,7 @@
 import json
 
 from dossie_duplicata.agente import ler_anotacao
-from dossie_duplicata.modelos import Problema
+from dossie_duplicata.modelos import LeituraAnotacao, Problema
 
 ANOTACAO = "3 caixas rachadas no fundo"
 BOA = json.dumps({"problema": "avaria", "trecho": "3 caixas rachadas"})
@@ -40,3 +40,19 @@ def test_problema_sem_trecho_nao_e_aceito():
 def test_llm_nao_consegue_devolver_uma_recomendacao():
     recomendacao = json.dumps({"problema": "aceitar", "trecho": None})
     assert ler_anotacao(ANOTACAO, llm_falso(recomendacao, recomendacao)) is None
+
+
+def test_formato_enviado_ao_llm_nao_muda_sem_querer():
+    """O formato faz parte do prompt. Mudou de propósito? Suba também a VERSAO_PROMPT."""
+    formato = LeituraAnotacao.model_json_schema()
+    assert formato["description"] == (
+        "O que se entendeu da anotação do recebimento. Quem preenche é o LLM."
+    )
+    assert "description" not in formato["$defs"]["Problema"]
+    assert formato["$defs"]["Problema"]["enum"] == [
+        "nenhum",
+        "avaria",
+        "falta",
+        "produto_diferente",
+        "incerto",
+    ]

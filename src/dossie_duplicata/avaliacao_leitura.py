@@ -17,6 +17,8 @@ ARQUIVO_ANOTACOES = RAIZ / "dados" / "anotacoes.json"
 
 
 class AnotacaoDeTeste(Documento):
+    """Uma anotação com o que aconteceu de fato e o problema esperado."""
+
     id: int
     pessoa: int
     grupo: Grupo
@@ -26,6 +28,8 @@ class AnotacaoDeTeste(Documento):
 
 
 class NotaLeitura(str, Enum):
+    """O tipo de acerto ou erro na leitura da anotação."""
+
     ACERTO = "acerto"
     PROBLEMA_PERDIDO = "problema_perdido"  # o pior: leu "nenhum" e não era
     ALARME_FALSO = "alarme_falso"
@@ -35,6 +39,7 @@ class NotaLeitura(str, Enum):
 
 
 def dar_nota(leitura: LeituraAnotacao | None, esperado: Problema) -> NotaLeitura:
+    """Compara o problema lido com o esperado."""
     if leitura is None:
         return NotaLeitura.SEM_LEITURA
     if leitura.problema == esperado:
@@ -49,6 +54,7 @@ def dar_nota(leitura: LeituraAnotacao | None, esperado: Problema) -> NotaLeitura
 
 
 def carregar_anotacoes(grupo: Grupo) -> list[AnotacaoDeTeste]:
+    """Lê e valida as anotações de um dos grupos."""
     registros = json.loads(ARQUIVO_ANOTACOES.read_text(encoding="utf-8"))
     testes = [AnotacaoDeTeste.model_validate(registro) for registro in registros]
     return [teste for teste in testes if teste.grupo == grupo]

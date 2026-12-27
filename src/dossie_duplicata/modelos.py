@@ -15,6 +15,8 @@ class RiscoTransporte(str, Enum):
 
 
 class Prova(str, Enum):
+    """As provas que o sistema reconhece."""
+
     COMPROVANTE_COM_RESSALVA = "comprovante_com_ressalva"
     FOTOS = "fotos"
     # A transportadora confirma que ninguém assinou a entrega.
@@ -22,6 +24,8 @@ class Prova(str, Enum):
 
 
 class Recomendacao(str, Enum):
+    """As quatro saídas possíveis. A decisão final é de uma pessoa."""
+
     ACEITAR = "aceitar"
     RECUSAR = "recusar"
     BUSCAR_PROVAS = "buscar_provas"
@@ -30,6 +34,8 @@ class Recomendacao(str, Enum):
 
 
 class Documento(BaseModel):
+    """Base de todos os formatos: define as regras de validação comuns."""
+
     # extra="forbid": um campo digitado errado vira erro, em vez de ser ignorado em silêncio.
     # frozen: o documento é um registro do que foi escrito, então ninguém o altera depois.
     model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
@@ -79,9 +85,12 @@ class Recebimento(Documento):
     @field_validator("anotacao")
     @classmethod
     def anotacao_em_branco_vira_none(cls, texto: str | None) -> str | None:
+        """Anotação só com espaços conta como ausente."""
         return texto or None
 
 
+# O que a anotação pode relatar sobre a entrega.
+# É comentário, e não docstring, porque a docstring vai no formato enviado ao LLM.
 class Problema(str, Enum):
     NENHUM = "nenhum"
     AVARIA = "avaria"
@@ -111,6 +120,7 @@ class Caso(Documento):
 
     @model_validator(mode="after")
     def documentos_sao_da_mesma_compra(self) -> "Caso":
+        """Impede juntar documentos de compras diferentes."""
         if self.nota and self.duplicata.numero_nota != self.nota.numero:
             raise ValueError("A duplicata aponta para outra nota.")
         numeros_de_pedido = {

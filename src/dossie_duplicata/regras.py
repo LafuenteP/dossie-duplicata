@@ -13,6 +13,8 @@ TOLERANCIA_ARREDONDAMENTO = Decimal("0.01")
 
 
 class SituacaoPrazo(str, Enum):
+    """Quanto falta para o fim do prazo de recusa."""
+
     NORMAL = "normal"
     URGENTE = "urgente"
     VENCIDO = "vencido"
@@ -25,6 +27,7 @@ def dias_para_recusa(data_apresentacao: date, hoje: date) -> int:
 
 
 def situacao_do_prazo(dias_restantes: int) -> SituacaoPrazo:
+    """Classifica os dias restantes. O vencido vem primeiro, senão cairia em urgente."""
     if dias_restantes < 0:
         return SituacaoPrazo.VENCIDO
     if dias_restantes <= DIAS_PARA_URGENCIA:
@@ -33,6 +36,8 @@ def situacao_do_prazo(dias_restantes: int) -> SituacaoPrazo:
 
 
 class TipoDivergencia(str, Enum):
+    """O que pode não bater entre os documentos."""
+
     QUANTIDADE_ENTREGUE = "quantidade_entregue"
     QUANTIDADE_PEDIDA = "quantidade_pedida"
     PRECO = "preco"
@@ -42,6 +47,8 @@ class TipoDivergencia(str, Enum):
 
 @dataclass(frozen=True)
 class Divergencia:
+    """Uma diferença encontrada: o que se esperava, o que veio e quanto vale."""
+
     tipo: TipoDivergencia
     esperado: int | Decimal | date
     encontrado: int | Decimal | date
@@ -116,6 +123,7 @@ def comparar_vencimento(pedido: Pedido, nota: Nota, duplicata: Duplicata) -> Div
 
 
 def documentos_faltando(caso: Caso) -> list[str]:
+    """Devolve o nome dos documentos ausentes."""
     faltando = []
     if caso.pedido is None:
         faltando.append("pedido")
