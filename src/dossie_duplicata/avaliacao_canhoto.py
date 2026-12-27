@@ -29,7 +29,7 @@ from dossie_duplicata.inspetor import (
     merece_duvida,
     mostrar_foto_ao_inspetor,
 )
-from dossie_duplicata.modelos import Problema
+from dossie_duplicata.modelos import LeituraAnotacao, Problema
 
 PASTA_FOTOS = RAIZ.parent / "fotos"
 MARCA_SEM_PREENCHER = "ESCREVA AQUI"
@@ -103,9 +103,21 @@ def semelhanca(lido: str | None, esperado: str) -> float:
     return SequenceMatcher(None, (lido or "").lower(), esperado.lower(), autojunk=False).ratio()
 
 
+def entendeu_o_problema(
+    copia: LeituraCanhoto | None, leitura: LeituraAnotacao | None, gabarito: Gabarito
+) -> bool:
+    """Diz se o problema saiu certo. Papel sem observação só exige que nada seja inventado."""
+    if copia is None:
+        return False
+    if not gabarito.observacao:
+        return not copia.observacao and gabarito.problema == Problema.NENHUM
+    return leitura is not None and leitura.problema == gabarito.problema
+
+
 def medir(gabarito: Gabarito, qualidade: str, foto: Path) -> dict:
     """Passa a foto pelo leitor e pelo inspetor e compara tudo com o gabarito."""
-    copia = copiar_canhoto(foto, mostrar_foto_ao_gemini) or LeituraCanhoto()
+    resposta = copiar_canhoto(foto, mostrar_foto_ao_gemini)
+    copia = resposta or LeituraCanhoto()
     leitura = ler_com_llm(copia.observacao) if copia.observacao else None
     inspecao = inspecionar(foto, mostrar_foto_ao_inspetor)
     return {
@@ -128,7 +140,7 @@ def medir(gabarito: Gabarito, qualidade: str, foto: Path) -> dict:
         "nota_pedido": dar_nota(copia.pedido, gabarito.pedido).value,
         "nota_quantidade": dar_nota(copia.quantidade_recebida, gabarito.quantidade).value,
         "semelhanca": round(semelhanca(copia.observacao, gabarito.observacao), 2),
-        "problema_certo": leitura is not None and leitura.problema == gabarito.problema,
+        "problema_certo": entendeu_o_problema(resposta, leitura, gabarito),
     }
 
 

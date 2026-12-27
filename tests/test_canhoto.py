@@ -16,8 +16,8 @@ from dossie_duplicata.avaliacao_canhoto import (
     mostrar_cascata,
     semelhanca,
 )
-from dossie_duplicata.canhoto import copiar_canhoto, mostrar_foto_ao_gemini
-from dossie_duplicata.modelos import Problema
+from dossie_duplicata.canhoto import LeituraCanhoto, copiar_canhoto, mostrar_foto_ao_gemini
+from dossie_duplicata.modelos import LeituraAnotacao, Problema
 
 FOTO = Path("qualquer.jpg")
 BOA = json.dumps({"pedido": "P-271", "quantidade_recebida": 63, "observacao": "faltou 17 cx"})
@@ -137,3 +137,18 @@ def test_outro_erro_da_api_nao_e_escondido(pasta_com_duas_fotos):
 
 def test_avisa_o_que_falta_no_gabarito(pasta_com_duas_fotos):
     assert canhotos_sem_gabarito(Grupo.FINAL) == ["D1"]
+
+
+def test_papel_sem_observacao_esta_certo_quando_nada_e_inventado():
+    em_branco = avaliacao_canhoto.Gabarito("X1", "P-100", 10, "", Problema.NENHUM)
+    entendeu = avaliacao_canhoto.entendeu_o_problema
+    inventada = LeituraCanhoto(observacao="caixa rasgada")
+
+    assert entendeu(LeituraCanhoto(), None, em_branco)
+    assert not entendeu(inventada, LeituraAnotacao(problema=Problema.NENHUM), em_branco)
+    assert not entendeu(None, None, em_branco)
+
+
+def test_observacao_que_existe_e_nao_foi_lida_continua_sendo_erro():
+    escrita = avaliacao_canhoto.Gabarito("X2", "P-100", 10, "tudo ok", Problema.NENHUM)
+    assert not avaliacao_canhoto.entendeu_o_problema(LeituraCanhoto(), None, escrita)
