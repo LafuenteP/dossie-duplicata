@@ -135,3 +135,19 @@ class Caso(Documento):
         if len(numeros_de_pedido) > 1:
             raise ValueError("Os documentos apontam para pedidos diferentes.")
         return self
+
+    @model_validator(mode="after")
+    def dados_sao_possiveis(self) -> "Caso":
+        """Barra números e datas que não poderiam ter acontecido."""
+        if self.nota is None:
+            return self
+        if self.duplicata.data_apresentacao < self.nota.data_emissao:
+            raise ValueError("A duplicata foi apresentada antes da emissão da nota.")
+        if self.recebimento is None:
+            return self
+        if self.recebimento.data_recebimento < self.nota.data_emissao:
+            raise ValueError("A mercadoria foi recebida antes da emissão da nota.")
+        avariadas = self.recebimento.quantidade_avariada or 0
+        if avariadas > max(self.nota.quantidade, self.recebimento.quantidade_recebida):
+            raise ValueError("Há mais unidades avariadas do que unidades na compra.")
+        return self

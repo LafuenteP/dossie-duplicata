@@ -75,10 +75,13 @@
   </table>
   </div>
 
-  <h2>Anotação do recebimento</h2>
+  <h2>Registro do recebimento</h2>
   <div class="texto">
     {% if anotacao %}“{{ antes }}{% if marcado %}<mark>{{ marcado }}</mark>{% endif %}{{ depois }}”
     {% else %}<span class="apoio">Nenhuma anotação.</span>{% endif %}
+    {% if caso.recebimento %}<br>Quantidade avariada:
+    {% if caso.recebimento.quantidade_avariada is none %}não registrada
+    {% else %}{{ caso.recebimento.quantidade_avariada }}{% endif %}{% endif %}
   </div>
 
   {% if provas %}

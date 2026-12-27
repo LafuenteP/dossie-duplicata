@@ -22,6 +22,8 @@ class SituacaoPrazo(str, Enum):
 
 def dias_para_recusa(data_apresentacao: date, hoje: date) -> int:
     """Dias que restam para recusar. Zero é o último dia; negativo é prazo vencido."""
+    if hoje < data_apresentacao:
+        raise ValueError("A data da consulta é anterior à apresentação da duplicata.")
     data_limite = data_apresentacao + timedelta(days=PRAZO_RECUSA_DIAS)
     return (data_limite - hoje).days
 

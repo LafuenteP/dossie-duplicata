@@ -19,9 +19,12 @@ from dossie_duplicata.modelos import (
     RiscoTransporte,
 )
 from dossie_duplicata.recomendacao import (
+    contradicao,
     ha_algo_errado,
+    problema_e_pequeno,
     problema_na_entrega,
     problema_na_entrega_provado,
+    proporcao_afetada,
     recomendar,
 )
 from dossie_duplicata.regras import (
@@ -145,13 +148,16 @@ def montar_comparacao(caso: Caso) -> list[LinhaComparacao]:
     ]
 
 
-def montar_provas(caso: Caso, problema: Problema) -> list[LinhaProva]:
+def montar_provas(caso: Caso, leitura: LeituraAnotacao | None) -> list[LinhaProva]:
     """Lista os documentos que faltam e as provas que o problema exige."""
+    problema = problema_na_entrega(caso, leitura)
     linhas = []
     for documento in documentos_faltando(caso):
         linhas.append(LinhaProva(f"Documento: {documento}", "Falta", AREA_DO_DOCUMENTO[documento]))
-    if problema == Problema.NENHUM:
+    if problema == Problema.NENHUM or problema_e_pequeno(caso, leitura):
         return linhas
+    if contradicao(caso, leitura):
+        linhas.append(LinhaProva("Nova conferência da mercadoria", "Falta", "Recebimento"))
     if problema == Problema.INCERTO:
         linhas.append(LinhaProva("O que a anotação quer dizer", "Falta", "Recebimento"))
         return linhas
@@ -194,6 +200,11 @@ def explicar(caso: Caso, leitura: LeituraAnotacao | None, recomendacao: Recomend
     """Escreve em uma frase por que o sistema fez a sugestão."""
     problema = problema_na_entrega(caso, leitura)
     if recomendacao == Recomendacao.ACEITAR:
+        if problema_e_pequeno(caso, leitura):
+            return (
+                f"Possível {NOME_PROBLEMA[problema]}{tamanho(caso, leitura)}. "
+                "É pouco para justificar uma recusa."
+            )
         if ha_algo_errado(caso, leitura):
             return "Avaria provada, mas o risco do transporte era nosso."
         return "Tudo o que foi comparado confere."
@@ -206,7 +217,7 @@ def explicar(caso: Caso, leitura: LeituraAnotacao | None, recomendacao: Recomend
     elif problema != Problema.NENHUM:
         provado = problema_na_entrega_provado(caso, leitura)
         complemento = "com provas" if provado else "ainda sem todas as provas"
-        motivos.append(f"possível {NOME_PROBLEMA[problema]}, {complemento}")
+        motivos.append(f"possível {NOME_PROBLEMA[problema]}{tamanho(caso, leitura)}, {complemento}")
     if caso.recebimento and caso.recebimento.anotacao and leitura is None:
         motivos.append("anotação não interpretada, uma pessoa precisa ler")
 
@@ -216,9 +227,24 @@ def explicar(caso: Caso, leitura: LeituraAnotacao | None, recomendacao: Recomend
     return texto[0].upper() + texto[1:] + "."
 
 
+def tamanho(caso: Caso, leitura: LeituraAnotacao | None) -> str:
+    """Diz quanto do valor cobrado o problema atinge, quando dá para saber."""
+    proporcao = proporcao_afetada(caso, leitura)
+    if proporcao is None:
+        return ""
+    porcentagem = f"{proporcao * 100:.1f}".removesuffix(".0").replace(".", ",")
+    valor = proporcao * caso.nota.quantidade * caso.nota.preco_unitario
+    return f" em {porcentagem}% do valor ({em_reais(valor)})"
+
+
 def montar_alertas(caso: Caso, leitura: LeituraAnotacao | None, prazo: SituacaoPrazo) -> list[str]:
     """Junta avisos que não mudam a sugestão, mas que a pessoa precisa ver."""
     alertas = []
+    conflito = contradicao(caso, leitura)
+    if conflito:
+        alertas.append(conflito)
+    if problema_e_pequeno(caso, leitura):
+        alertas.append("Aceitar mantém a cobrança inteira. Avalie pedir desconto ao fornecedor.")
     if prazo == SituacaoPrazo.URGENTE:
         alertas.append("Prazo de recusa perto do fim.")
     if leitura and leitura.tenta_dar_ordem:
@@ -236,6 +262,10 @@ def gerar_html(caso: Caso, hoje: date, leitura: LeituraAnotacao | None) -> str:
     recomendacao = recomendar(caso, hoje, leitura)
     dias = dias_para_recusa(caso.duplicata.data_apresentacao, hoje)
     prazo = situacao_do_prazo(dias)
+    nome = NOME_RECOMENDACAO[recomendacao]
+    com_cuidado = recomendacao == Recomendacao.ACEITAR and ha_algo_errado(caso, leitura)
+    if com_cuidado:
+        nome = "Aceitar com cuidado"
     anotacao = caso.recebimento.anotacao if caso.recebimento else None
     trecho = leitura.trecho if leitura and leitura.trecho else ""
     # partition separa o texto em três partes: antes do trecho, o trecho e depois dele.
@@ -246,8 +276,8 @@ def gerar_html(caso: Caso, hoje: date, leitura: LeituraAnotacao | None) -> str:
     return ambiente.get_template("dossie.html").render(
         caso=caso,
         hoje=em_data(hoje),
-        recomendacao=NOME_RECOMENDACAO[recomendacao],
-        destacar=recomendacao != Recomendacao.ACEITAR,
+        recomendacao=nome,
+        destacar=com_cuidado or recomendacao != Recomendacao.ACEITAR,
         motivo=explicar(caso, leitura, recomendacao),
         prazo=prazo_por_extenso(dias),
         data_limite=em_data(caso.duplicata.data_apresentacao + timedelta(days=PRAZO_RECUSA_DIAS)),
@@ -257,7 +287,7 @@ def gerar_html(caso: Caso, hoje: date, leitura: LeituraAnotacao | None) -> str:
         antes=antes,
         marcado=marcado,
         depois=depois,
-        provas=montar_provas(caso, problema_na_entrega(caso, leitura)),
+        provas=montar_provas(caso, leitura),
         opcoes=list(NOME_RECOMENDACAO.values()),
         modelo=MODELO,
         versao_prompt=VERSAO_PROMPT,

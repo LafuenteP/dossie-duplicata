@@ -30,6 +30,11 @@ def test_caso_das_100_caixas_mostra_o_essencial(caso):
     assert "<mark>8 caixas molhadas</mark>, motorista" in html
 
 
+def test_mostra_a_quantidade_avariada(caso):
+    html = " ".join(gerar_html(caso, HOJE, AVARIA).split())
+    assert "Quantidade avariada: 8" in html
+
+
 def test_nenhuma_opcao_vem_marcada(caso):
     html = gerar_html(caso, HOJE, AVARIA)
     assert html.count("☐") == 4
