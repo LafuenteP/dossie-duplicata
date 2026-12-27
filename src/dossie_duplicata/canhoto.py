@@ -11,6 +11,7 @@ from dossie_duplicata.agente import TENTATIVAS, chamar_gemini
 from dossie_duplicata.modelos import Documento
 
 VERSAO_PROMPT_CANHOTO = "1"
+Imagem = Path | bytes
 TIPO_DA_IMAGEM = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
 
 INSTRUCOES_CANHOTO = """
@@ -41,7 +42,7 @@ class LeituraCanhoto(Documento):
     observacao: str | None = None
 
 
-def copiar_canhoto(foto: Path, perguntar: Callable[[Path], str]) -> LeituraCanhoto | None:
+def copiar_canhoto(foto: Imagem, perguntar: Callable[[Imagem], str]) -> LeituraCanhoto | None:
     """Devolve None se o LLM não responder no formato: aí uma pessoa precisa copiar.
 
     Aqui não existe a trava da evidência. Quem escreve o texto é o próprio LLM, então
@@ -60,7 +61,12 @@ def mostrar_foto_ao_gemini(foto: Path) -> str:
     tipo = TIPO_DA_IMAGEM.get(foto.suffix.lower())
     if tipo is None:
         raise ValueError(f"Formato de foto não aceito: {foto.suffix}. Use JPG ou PNG.")
-    imagem = types.Part.from_bytes(data=foto.read_bytes(), mime_type=tipo)
+    return mostrar_imagem_ao_gemini(foto.read_bytes(), tipo)
+
+
+def mostrar_imagem_ao_gemini(dados: bytes, tipo: str = "image/jpeg") -> str:
+    """Envia os bytes de uma imagem ao Gemini e devolve a resposta, ainda sem validar."""
+    imagem = types.Part.from_bytes(data=dados, mime_type=tipo)
     pergunta = "Copie o que está escrito à mão neste comprovante."
     return chamar_gemini([imagem, pergunta], INSTRUCOES_CANHOTO, LeituraCanhoto)
 

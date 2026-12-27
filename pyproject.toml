@@ -7,7 +7,7 @@ name = "dossie-duplicata"
 version = "0.1.0"
 description = "Reúne pedido, nota e recebimento e recomenda o que fazer com uma duplicata."
 requires-python = ">=3.10"
-dependencies = ["pydantic>=2.6", "google-genai>=2.0", "python-dotenv>=1.0", "jinja2>=3.1"]
+dependencies = ["pydantic>=2.6", "google-genai>=2.0", "python-dotenv>=1.0", "jinja2>=3.1", "pillow>=10"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
