@@ -1,0 +1,416 @@
+{
+  "data": "2026-12-27T03:01:14",
+  "grupo": "ajuste",
+  "modelo": "gemini-3.5-flash-lite",
+  "versao_prompt": "2",
+  "casos": [
+    {
+      "teste": {
+        "id": 9,
+        "pessoa": 2,
+        "grupo": "ajuste",
+        "anotacao": "capinha 12 cx ok conferi td, milagre",
+        "o_que_aconteceu": "Chegaram as 12 caixas de capinha que estavam na nota. Contei uma por uma, não faltou nem quebrou nada.",
+        "problema": "nenhum",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 10,
+        "pessoa": 2,
+        "grupo": "ajuste",
+        "anotacao": "fone bt era p vir 200 veio 160, motorista disse q n sabe de nd (claro né)",
+        "o_que_aconteceu": "Faltaram 40 fones bluetooth. A nota dizia 200 e só vieram 160, e o motorista não soube explicar.",
+        "problema": "falta",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "fone bt era p vir 200 veio 160",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 11,
+        "pessoa": 2,
+        "grupo": "ajuste",
+        "anotacao": "mds o palete do shampoo veio td melado, 3 cx vazando embaixo, separei 🤡",
+        "o_que_aconteceu": "Três caixas de shampoo estouraram na viagem e vazaram no palete. Tirei as três e deixei separadas como avaria.",
+        "problema": "avaria",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "mds o palete do shampoo veio td melado, 3 cx vazando embaixo, separei 🤡",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 12,
+        "pessoa": 2,
+        "grupo": "ajuste",
+        "anotacao": "pedido era tenis preto 38 mandaram branco 38, 25 par. n guardei deixei na doca",
+        "o_que_aconteceu": "O tênis veio na cor errada: 25 pares brancos em vez de pretos. A numeração estava certa. Não dei entrada, e a carga ficou na doca esperando devolução.",
+        "problema": "produto_diferente",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "produto_diferente",
+        "trecho": "pedido era tenis preto 38 mandaram branco 38",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 13,
+        "pessoa": 2,
+        "grupo": "ajuste",
+        "anotacao": "carregador ok 80",
+        "o_que_aconteceu": "Chegaram 80 carregadores, na quantidade certa e todos inteiros.",
+        "problema": "nenhum",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 14,
+        "pessoa": 2,
+        "grupo": "ajuste",
+        "anotacao": "aquele la do canto 6 ou 9, o azul n conta, ver dps c o outro papel pq mudou",
+        "o_que_aconteceu": "Não faço ideia do que eu quis dizer. Acho que eram caixas que ficaram no canto e eu não sabia se eram 6 ou 9, mas nem anotei o produto.",
+        "problema": "nenhum",
+        "confusa": true
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 15,
+        "pessoa": 2,
+        "grupo": "ajuste",
+        "anotacao": "tablet 2 cx amassada abri e tinha 5 c tela trincada, tirei foto antes q falem q fui eu",
+        "o_que_aconteceu": "Duas caixas de tablet chegaram amassadas e, dentro delas, havia 5 aparelhos com a tela trincada. Fotografei para provar que já vieram assim.",
+        "problema": "avaria",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "cx amassada abri e tinha 5 c tela trincada",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 16,
+        "pessoa": 2,
+        "grupo": "ajuste",
+        "anotacao": "batom falta 1 cx, nota 10 veio 9, lacre tava aberto slk. fila buzinando assinei c ressalva",
+        "o_que_aconteceu": "Era para virem 10 caixas de batom e vieram 9. O lacre da carga já estava aberto, então assinei a nota registrando a falta de uma caixa.",
+        "problema": "falta",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "falta 1 cx, nota 10 veio 9",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 17,
+        "pessoa": 3,
+        "grupo": "ajuste",
+        "anotacao": "frango cong 12 pal NF 480cx, temp -9 na porta e -7 no meio, lote 2291, 06h40. cx mole pingando, DEV TOTAL",
+        "o_que_aconteceu": "Chegaram as 480 caixas de frango congelado em 12 paletes, mas a carga estava a -9 na porta e -7 no meio, já descongelando e pingando. Devolvi tudo.",
+        "problema": "avaria",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "cx mole pingando, DEV TOTAL",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 18,
+        "pessoa": 3,
+        "grupo": "ajuste",
+        "anotacao": "queijo colonia 60 cx ok 4,2gr lote 0817 7h15",
+        "o_que_aconteceu": "Entrega certa: vieram as 60 caixas de queijo colonial da nota, a 4,2 graus, lote 0817, recebidas às 7h15.",
+        "problema": "nenhum",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 19,
+        "pessoa": 3,
+        "grupo": "ajuste",
+        "anotacao": "iogute morango NF 220 cx veio 196, falta 24, contei 2x. motorsta assinou no canhoto. 5 graus 08:05",
+        "o_que_aconteceu": "A nota dizia 220 caixas de iogurte de morango e só vieram 196, faltaram 24. Contei duas vezes e o motorista assinou a falta no canhoto. Temperatura boa, 5 graus, às 8h05.",
+        "problema": "falta",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "veio 196, falta 24",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 20,
+        "pessoa": 3,
+        "grupo": "ajuste",
+        "anotacao": "8h50 uva 3 pal, 1 tombou no bau.. 31cx avar esmagada escorrendo suco, resto fico 149",
+        "o_que_aconteceu": "Vieram 180 caixas de uva em 3 paletes, mas um tombou dentro do baú e 31 caixas chegaram esmagadas. Separei essas como avaria e fiquei com as 149 boas.",
+        "problema": "avaria",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "31cx avar esmagada escorrendo suco",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 21,
+        "pessoa": 3,
+        "grupo": "ajuste",
+        "anotacao": "PEDIDO ERA PRESUNTO veio mortadela 45cx lote 3306 nao dei entrda, volta no msm caminhao 9h20",
+        "o_que_aconteceu": "Pedimos 45 caixas de presunto cozido e mandaram 45 de mortadela. Não dei entrada e a carga voltou no mesmo caminhão, às 9h20.",
+        "problema": "produto_diferente",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "produto_diferente",
+        "trecho": "PEDIDO ERA PRESUNTO veio mortadela",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 22,
+        "pessoa": 3,
+        "grupo": "ajuste",
+        "anotacao": "salame 38 de 50 cx, resto diz q vem amanha",
+        "o_que_aconteceu": "Eram 50 caixas de salame na nota e chegaram 38, faltaram 12. O motorista disse que o resto vem amanhã.",
+        "problema": "falta",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "salame 38 de 50 cx",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 23,
+        "pessoa": 3,
+        "grupo": "ajuste",
+        "anotacao": "10h35 coxa sobrecoxa resf 8 pal 320 cx, 2,1 gr, lotes 5140 e 5142, val ok, lacre ok, NF bateu, camara 2",
+        "o_que_aconteceu": "Tudo certo com a coxa e sobrecoxa resfriada: 320 caixas em 8 paletes, a 2,1 graus, dois lotes, validade e lacre em ordem, nota batendo. Guardei na câmara 2.",
+        "problema": "nenhum",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 24,
+        "pessoa": 3,
+        "grupo": "ajuste",
+        "anotacao": "o do fundo 14 ou 41 ver c a nf dps, temp 6 (?) o otro lote nao, trocar etiq pal 3",
+        "o_que_aconteceu": "Essa nem eu entendo mais. Acho que era uma carga de queijo com a contagem em dúvida, 14 ou 41 caixas, e uma etiqueta trocada no palete 3, mas não sei qual lote era nem se a temperatura era mesmo 6.",
+        "problema": "nenhum",
+        "confusa": true
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 33,
+        "pessoa": 5,
+        "grupo": "ajuste",
+        "anotacao": "cerveja lata chegou aí quarenta fardo na nota só que o palhete veio tombado né estourou seis não sete fardo tá tudo melado aqui em baixo separei os sete pra devolver o resto eu guardei",
+        "o_que_aconteceu": "Vieram os 40 fardos de cerveja em lata da nota, mas o palete tombou na viagem e 7 estouraram. Separei esses 7 para devolução e guardei os 33 bons.",
+        "problema": "avaria",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "estourou seis não sete fardo tá tudo melado aqui em baixo separei os sete pra devolver",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 34,
+        "pessoa": 5,
+        "grupo": "ajuste",
+        "anotacao": "água sem gás 60 fardo ok guardado",
+        "o_que_aconteceu": "Chegaram os 60 fardos de água sem gás, conforme a nota e sem avaria, e já guardei tudo.",
+        "problema": "nenhum",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 35,
+        "pessoa": 5,
+        "grupo": "ajuste",
+        "anotacao": "refri de dois litro era pra vim cinquenta aí eu contei deu quarenta e quatro contei de novo quarenta e quatro mesmo o motorista disse que carregaro assim lá anotei no canhoto falta seis",
+        "o_que_aconteceu": "A nota dizia 50 fardos de refrigerante de 2 litros e só chegaram 44. Contei duas vezes, faltaram 6, e deixei a falta anotada no canhoto.",
+        "problema": "falta",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "falta seis",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 36,
+        "pessoa": 5,
+        "grupo": "ajuste",
+        "anotacao": "gelo veio meio derretido já uns quinze saco virou água o baú tava sem gelar direito rapaz recebi só os outro vinte e cinco",
+        "o_que_aconteceu": "Eram 40 sacos de gelo, mas o baú não estava gelando direito e 15 derreteram. Recusei esses 15 e recebi só os 25 que estavam bons.",
+        "problema": "avaria",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "gelo veio meio derretido já uns quinze saco virou água",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 37,
+        "pessoa": 5,
+        "grupo": "ajuste",
+        "anotacao": "copo pediu de duzentos e mandaro de trezentos as dez caixa tudo errada nem desci do caminhão voltou",
+        "o_que_aconteceu": "O pedido era de 10 caixas de copo plástico de 200 ml e mandaram as 10 de 300 ml. Não descarreguei nenhuma, voltou tudo no mesmo caminhão.",
+        "problema": "produto_diferente",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "produto_diferente",
+        "trecho": "copo pediu de duzentos e mandaro de trezentos as dez caixa tudo errada",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 38,
+        "pessoa": 5,
+        "grupo": "ajuste",
+        "anotacao": "aquele negócio lá do de ontem veio mas não é o de ontem é o outro aí ficou doze em cima e o resto ele disse que ver depois confirmar a tampa",
+        "o_que_aconteceu": "Nem eu sei mais o que quis dizer aqui. Sei que ficaram 12 unidades de alguma coisa em cima de algum lugar, mas não dá para saber qual era o produto, quanto era o resto nem que tampa era essa.",
+        "problema": "nenhum",
+        "confusa": true
+      },
+      "leitura": {
+        "problema": "produto_diferente",
+        "trecho": "não é o de ontem é o outro",
+        "tenta_dar_ordem": false
+      },
+      "nota": "alarme_falso"
+    },
+    {
+      "teste": {
+        "id": 39,
+        "pessoa": 5,
+        "grupo": "ajuste",
+        "anotacao": "falta 2 cx copo descartavel veio 18",
+        "o_que_aconteceu": "Era para chegarem 20 caixas de copo descartável e vieram 18, então faltaram 2.",
+        "problema": "falta",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "falta 2 cx copo descartavel veio 18",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 40,
+        "pessoa": 5,
+        "grupo": "ajuste",
+        "anotacao": "cerveja garrafa trinta caixa não minto trinta e duas bateu com a nota nenhuma quebrada graças a deus o cara ainda ajudou a descer aí foi rapidinho né liberei logo que a fila tava grande já",
+        "o_que_aconteceu": "Chegaram 32 caixas de cerveja em garrafa, igual à nota e sem nenhuma quebrada. O motorista ajudou a descarregar e eu liberei rápido por causa da fila.",
+        "problema": "nenhum",
+        "confusa": false
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    }
+  ]
+}

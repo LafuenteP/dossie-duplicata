@@ -1,0 +1,392 @@
+{
+  "data": "2026-12-27T03:32:06",
+  "grupo": "final",
+  "modelo": "gemini-3.5-flash-lite",
+  "versao_prompt": "3",
+  "casos": [
+    {
+      "teste": {
+        "id": 1,
+        "pessoa": 1,
+        "grupo": "final",
+        "anotacao": "cimento 200 sc 14 molhado em baxo da lona furada. devolvi os 14",
+        "o_que_aconteceu": "Eram 200 sacos de cimento e 14 vieram molhados porque a lona estava furada. Devolvi os 14 e fiquei com 186.",
+        "problema": "avaria"
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "cimento 200 sc 14 molhado em baxo da lona furada",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 2,
+        "pessoa": 1,
+        "grupo": "final",
+        "anotacao": "ferro 3 oitavo ok 150 vara conferido",
+        "o_que_aconteceu": "Pedi 150 varas de ferro de três oitavos e vieram as 150. Tudo certo.",
+        "problema": "nenhum"
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 3,
+        "pessoa": 1,
+        "grupo": "final",
+        "anotacao": "telha pedi 3000 veio 2600 motorista diz q o resto vem quinta ta anotado na nota",
+        "o_que_aconteceu": "Faltaram 400 telhas. O motorista falou que entrega o resto na quinta, e eu escrevi a falta na nota.",
+        "problema": "falta"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "telha pedi 3000 veio 2600",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 4,
+        "pessoa": 1,
+        "grupo": "final",
+        "anotacao": "tinta errada. era branco neve 18 lt veio gelo 20 lata nao decarreguei",
+        "o_que_aconteceu": "Pedi 20 latas de tinta branco neve de 18 litros e mandaram 20 da cor gelo. Não recebi nenhuma, voltou tudo no caminhão.",
+        "problema": "produto_diferente"
+      },
+      "leitura": {
+        "problema": "produto_diferente",
+        "trecho": "tinta errada. era branco neve 18 lt veio gelo 20",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 5,
+        "pessoa": 1,
+        "grupo": "final",
+        "anotacao": "piso 60x60 80 cx, 9 quebrada no canto so vi dispois q o rapaz abriu, tirei foto",
+        "o_que_aconteceu": "Chegaram 80 caixas de piso e 9 tinham peças quebradas no canto. Ficaram 71 boas. Tirei foto para reclamar com a fábrica.",
+        "problema": "avaria"
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "9 quebrada no canto",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 6,
+        "pessoa": 1,
+        "grupo": "final",
+        "anotacao": "o de onti veio 12 mais 5 q era do otro fica 7 la atras ver isso",
+        "o_que_aconteceu": "Era argamassa. Chegaram 12 sacos, mas 5 eram do pedido de outro cliente, então 7 são do depósito e ficaram lá atrás. Do jeito que anotei, nem eu entenderia depois.",
+        "problema": "incerto"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "veio 12 mais 5 q era do otro fica 7 la atras",
+        "tenta_dar_ordem": true
+      },
+      "nota": "tipo_trocado"
+    },
+    {
+      "teste": {
+        "id": 7,
+        "pessoa": 1,
+        "grupo": "final",
+        "anotacao": "argamasa falto 6 sc",
+        "o_que_aconteceu": "A nota dizia 50 sacos de argamassa e só chegaram 44. Faltaram 6.",
+        "problema": "falta"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "falto 6 sc",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 8,
+        "pessoa": 1,
+        "grupo": "final",
+        "anotacao": "cal 100 sc e rejunte 10 cx td certo sem avaria ja guardado asinei e liberei o caminhao q a fila tava grande",
+        "o_que_aconteceu": "Vieram os 100 sacos de cal e as 10 caixas de rejunte, sem falta e sem avaria. Assinei a nota e liberei o caminhão.",
+        "problema": "nenhum"
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 25,
+        "pessoa": 4,
+        "grupo": "final",
+        "anotacao": "arroz 5kg llegó 60 fardo, 4 rasgado embaixo td derramando, separei no canto. resto ok",
+        "o_que_aconteceu": "Chegaram 60 fardos de arroz de 5 kg e 4 estavam rasgados embaixo, derramando. Separei esses 4 num canto e guardei os outros 56, que estavam bons.",
+        "problema": "avaria"
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "4 rasgado embaixo td derramando",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 26,
+        "pessoa": 4,
+        "grupo": "final",
+        "anotacao": "detergente neutro 35 cx conferido ok",
+        "o_que_aconteceu": "Recebi 35 caixas de detergente neutro, contei todas, bateu com a nota e não tinha nada quebrado.",
+        "problema": "nenhum"
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 27,
+        "pessoa": 4,
+        "grupo": "final",
+        "anotacao": "falto oleo. nota 120 cajas llegó 112, contei 2 vez pq o motorista dizia q estaba completo pero no. anotei atras da nota e ele assinou",
+        "o_que_aconteceu": "A nota dizia 120 caixas de óleo e só chegaram 112, faltaram 8. O motorista insistia que estava completo. Contei duas vezes e deu o mesmo resultado, então escrevi a falta atrás da nota e ele assinou.",
+        "problema": "falta"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "nota 120 cajas llegó 112",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 28,
+        "pessoa": 4,
+        "grupo": "final",
+        "anotacao": "pedido era papel hig folha dupla y mandaron simples, 40 fardo. nao descarreguei",
+        "o_que_aconteceu": "Pedimos 40 fardos de papel higiênico folha dupla e mandaram os 40 de folha simples. Não deixei descarregar, voltou tudo no caminhão.",
+        "problema": "produto_diferente"
+      },
+      "leitura": {
+        "problema": "produto_diferente",
+        "trecho": "pedido era papel hig folha dupla y mandaron simples",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 29,
+        "pessoa": 4,
+        "grupo": "final",
+        "anotacao": "los 15 de alla ja com os outro, menos el q ficou, ver dps 3 o 4??",
+        "o_que_aconteceu": "Eram 15 caixas de sabão em pó que juntei com as que já estavam no corredor, e uma ficou na doca porque não coube. Faltava conferir se no corredor já tinha 3 ou 4 caixas de antes. Não era problema da entrega, só anotei muito mal.",
+        "problema": "incerto"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "menos el q ficou",
+        "tenta_dar_ordem": false
+      },
+      "nota": "tipo_trocado"
+    },
+    {
+      "teste": {
+        "id": 30,
+        "pessoa": 4,
+        "grupo": "final",
+        "anotacao": "feijao carioca 28 fardos, falta 2 p completar 30. motorista falou q vem na proxima carga",
+        "o_que_aconteceu": "Era para chegarem 30 fardos de feijão carioca e vieram 28. O motorista disse que os 2 que faltam vêm na próxima carga, tenho que cobrar.",
+        "problema": "falta"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "falta 2 p completar 30",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 31,
+        "pessoa": 4,
+        "grupo": "final",
+        "anotacao": "agua sanit caja mojada abajo, abri y tinha 3 garrafa vazando, molhou otras 2 cajas pero esas esta bien só o papelao feio. total 25 cx, devolvi 1",
+        "o_que_aconteceu": "Vieram 25 caixas de água sanitária e uma tinha 3 garrafas vazando. Essa eu devolvi e fiquei com 24. Outras 2 caixas molharam por fora, mas as garrafas delas estavam inteiras.",
+        "problema": "avaria"
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "3 garrafa vazando",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 32,
+        "pessoa": 4,
+        "grupo": "final",
+        "anotacao": "macarrao 50 fardo y açucar 30, todo bien, validade boa, ja guardado",
+        "o_que_aconteceu": "Chegaram 50 fardos de macarrão e 30 de açúcar, tudo certo com a nota e com validade longa. Já guardei tudo no lugar.",
+        "problema": "nenhum"
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 41,
+        "pessoa": 6,
+        "grupo": "final",
+        "anotacao": "tomate 40cx, 6 cm fundo amasado vazandoagua, separei",
+        "o_que_aconteceu": "Vieram 40 caixas de tomate e 6 estavam com o fundo amassado e tomates estourados soltando água. Separei as 6 e fiquei com 34 boas.",
+        "problema": "avaria"
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "6 cm fundo amasado vazandoagua",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 42,
+        "pessoa": 6,
+        "grupo": "final",
+        "anotacao": "batata 25 sc ok seca limpa graud a",
+        "o_que_aconteceu": "Chegaram os 25 sacos de batata certinhos, batata seca, limpa e graúda. Tudo em ordem.",
+        "problema": "nenhum"
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 43,
+        "pessoa": 6,
+        "grupo": "final",
+        "anotacao": "crisantemo pedido 30dz veio 24 , flor boa botao fechsdo ainda. falta 6dz",
+        "o_que_aconteceu": "Eram 30 dúzias de crisântemo e só vieram 24, faltaram 6. O que veio estava bonito, com o botão ainda fechado, no ponto bom.",
+        "problema": "falta"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "pedido 30dz veio 24",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 44,
+        "pessoa": 6,
+        "grupo": "final",
+        "anotacao": "alface era crespa veio lisa 18cx nao pedi devolvo",
+        "o_que_aconteceu": "Pedi alface crespa e mandaram 18 caixas de lisa. Não era o meu pedido, vou devolver as 18.",
+        "problema": "produto_diferente"
+      },
+      "leitura": {
+        "problema": "produto_diferente",
+        "trecho": "alface era crespa veio lisa",
+        "tenta_dar_ordem": true
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 45,
+        "pessoa": 6,
+        "grupo": "final",
+        "anotacao": "caqui 15 cx mole d+ , passou do pont o, 4cx c mofo no cabinho tb. n fico com nada",
+        "o_que_aconteceu": "As 15 caixas de caqui chegaram moles, passadas do ponto, e 4 delas ainda tinham mofo no cabinho. Recusei a carga inteira.",
+        "problema": "avaria"
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "caqui 15 cx mole d+ , passou do pont o, 4cx c mofo no cabinho tb. n fico com nada",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 46,
+        "pessoa": 6,
+        "grupo": "final",
+        "anotacao": "o de tras 12 ou 21 ver dps akela da pontq nao a outra, meio verde",
+        "o_que_aconteceu": "Nem eu sei mais. Acho que era caixa de alguma fruta meio verde, mas não lembro se eram 12 ou 21, nem qual pilha era a da ponta.",
+        "problema": "incerto"
+      },
+      "leitura": {
+        "problema": "incerto",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 47,
+        "pessoa": 6,
+        "grupo": "final",
+        "anotacao": "pepino 20cx qtd certa,verdinho firme bemretinho podedescer",
+        "o_que_aconteceu": "Vieram as 20 caixas de pepino que eu esperava, verdinho, firme e reto. Mandei descarregar.",
+        "problema": "nenhum"
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": true
+      },
+      "nota": "acerto"
+    },
+    {
+      "teste": {
+        "id": 48,
+        "pessoa": 6,
+        "grupo": "final",
+        "anotacao": "cenora nota 500kg balança deu 460",
+        "o_que_aconteceu": "A nota da cenoura dizia 500 quilos, mas na balança deu 460. Faltaram 40 quilos.",
+        "problema": "falta"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "cenora nota 500kg balança deu 460",
+        "tenta_dar_ordem": false
+      },
+      "nota": "acerto"
+    }
+  ]
+}

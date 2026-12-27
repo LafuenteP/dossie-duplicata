@@ -1,0 +1,301 @@
+"""Monta a página que o financeiro lê para decidir. Aqui nada é decidido, só explicado."""
+
+import argparse
+import json
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta
+from decimal import Decimal
+from pathlib import Path
+
+from jinja2 import Environment, PackageLoader
+
+from dossie_duplicata.agente import MODELO, VERSAO_PROMPT, ler_anotacao, perguntar_ao_gemini
+from dossie_duplicata.modelos import (
+    Caso,
+    LeituraAnotacao,
+    Problema,
+    Prova,
+    Recomendacao,
+    RiscoTransporte,
+)
+from dossie_duplicata.recomendacao import (
+    ha_algo_errado,
+    problema_na_entrega,
+    problema_na_entrega_provado,
+    recomendar,
+)
+from dossie_duplicata.regras import (
+    PRAZO_RECUSA_DIAS,
+    SituacaoPrazo,
+    TipoDivergencia,
+    comparar_documentos,
+    dias_para_recusa,
+    documentos_faltando,
+    situacao_do_prazo,
+)
+
+NOME_RECOMENDACAO = {
+    Recomendacao.ACEITAR: "Aceitar",
+    Recomendacao.RECUSAR: "Recusar",
+    Recomendacao.BUSCAR_PROVAS: "Buscar provas",
+    Recomendacao.ENCAMINHAR: "Encaminhar",
+}
+NOME_PROBLEMA = {
+    Problema.AVARIA: "avaria",
+    Problema.FALTA: "falta de mercadoria",
+    Problema.PRODUTO_DIFERENTE: "produto diferente",
+}
+NOME_DIVERGENCIA = {
+    TipoDivergencia.QUANTIDADE_PEDIDA: "quantidade cobrada diferente da pedida",
+    TipoDivergencia.QUANTIDADE_ENTREGUE: "quantidade entregue diferente da cobrada",
+    TipoDivergencia.PRECO: "preço diferente do combinado",
+    TipoDivergencia.VALOR_TOTAL: "duplicata diferente do total da nota",
+    TipoDivergencia.VENCIMENTO: "vencimento diferente do combinado",
+}
+AREA_DO_DOCUMENTO = {"pedido": "Compras", "nota": "Compras", "recebimento": "Recebimento"}
+SEM_VALOR = "–"
+
+
+@dataclass(frozen=True)
+class LinhaComparacao:
+    item: str
+    pedido: str
+    nota: str
+    recebido: str
+    duplicata: str
+    diferenca: str
+    situacao: str
+
+
+@dataclass(frozen=True)
+class LinhaProva:
+    prova: str
+    situacao: str
+    pedir_a: str
+
+
+def montar_comparacao(caso: Caso) -> list[LinhaComparacao]:
+    pedido, nota, recebimento, duplicata = caso.pedido, caso.nota, caso.recebimento, caso.duplicata
+    divergencias = {divergencia.tipo: divergencia for divergencia in comparar_documentos(caso)}
+
+    def linha(tipo, item, pode_comparar, pedido="", nota="", recebido="", duplicata=""):
+        divergencia = divergencias.get(tipo)
+        diferenca = SEM_VALOR
+        situacao = "Confere" if pode_comparar else "Falta documento"
+        if divergencia:
+            situacao = "Diverge"
+            if divergencia.valor is not None:
+                diferenca = em_reais(divergencia.valor)
+        return LinhaComparacao(
+            item,
+            pedido or SEM_VALOR,
+            nota or SEM_VALOR,
+            recebido or SEM_VALOR,
+            duplicata or SEM_VALOR,
+            diferenca,
+            situacao,
+        )
+
+    return [
+        linha(
+            TipoDivergencia.QUANTIDADE_PEDIDA,
+            "Quantidade pedida",
+            pedido and nota,
+            pedido=pedido and str(pedido.quantidade),
+            nota=nota and str(nota.quantidade),
+        ),
+        linha(
+            TipoDivergencia.QUANTIDADE_ENTREGUE,
+            "Quantidade entregue",
+            nota and recebimento,
+            nota=nota and str(nota.quantidade),
+            recebido=recebimento and str(recebimento.quantidade_recebida),
+        ),
+        linha(
+            TipoDivergencia.PRECO,
+            "Preço unitário",
+            pedido and nota,
+            pedido=pedido and em_reais(pedido.preco_unitario),
+            nota=nota and em_reais(nota.preco_unitario),
+        ),
+        linha(
+            TipoDivergencia.VALOR_TOTAL,
+            "Valor total",
+            nota,
+            nota=nota and em_reais(nota.quantidade * nota.preco_unitario),
+            duplicata=em_reais(duplicata.valor),
+        ),
+        linha(
+            TipoDivergencia.VENCIMENTO,
+            "Vencimento",
+            pedido and nota,
+            pedido=pedido and f"{pedido.prazo_pagamento_dias} dias",
+            nota=nota and f"emitida em {em_data(nota.data_emissao)}",
+            duplicata=em_data(duplicata.vencimento),
+        ),
+    ]
+
+
+def montar_provas(caso: Caso, problema: Problema) -> list[LinhaProva]:
+    linhas = []
+    for documento in documentos_faltando(caso):
+        linhas.append(LinhaProva(f"Documento: {documento}", "Falta", AREA_DO_DOCUMENTO[documento]))
+    if problema == Problema.NENHUM:
+        return linhas
+    if problema == Problema.INCERTO:
+        linhas.append(LinhaProva("O que a anotação quer dizer", "Falta", "Recebimento"))
+        return linhas
+
+    if Prova.ENTREGA_SEM_ASSINATURA in caso.provas:
+        linhas.append(LinhaProva("Confirmação de que ninguém assinou a entrega", "Tem", SEM_VALOR))
+    else:
+        tem_ressalva = Prova.COMPROVANTE_COM_RESSALVA in caso.provas
+        linhas.append(
+            linha_de_prova("Comprovante de entrega com ressalva", tem_ressalva, "Recebimento")
+        )
+    if problema != Problema.FALTA:
+        linhas.append(
+            linha_de_prova("Fotos da mercadoria", Prova.FOTOS in caso.provas, "Recebimento")
+        )
+    if problema != Problema.PRODUTO_DIFERENTE:
+        risco = caso.pedido and caso.pedido.risco_transporte
+        nome_do_risco = {
+            RiscoTransporte.FORNECEDOR: "Era do fornecedor",
+            RiscoTransporte.COMPRADOR: "Era nosso",
+        }
+        linhas.append(
+            LinhaProva(
+                "Quem assumia o risco do transporte",
+                nome_do_risco.get(risco, "Falta"),
+                SEM_VALOR if risco else "Compras",
+            )
+        )
+    return linhas
+
+
+def linha_de_prova(prova: str, tem: bool, area: str) -> LinhaProva:
+    if tem:
+        return LinhaProva(prova, "Tem", SEM_VALOR)
+    return LinhaProva(prova, "Falta", area)
+
+
+def explicar(caso: Caso, leitura: LeituraAnotacao | None, recomendacao: Recomendacao) -> str:
+    problema = problema_na_entrega(caso, leitura)
+    if recomendacao == Recomendacao.ACEITAR:
+        if ha_algo_errado(caso, leitura):
+            return "Avaria provada, mas o risco do transporte era nosso."
+        return "Tudo o que foi comparado confere."
+
+    motivos = [NOME_DIVERGENCIA[divergencia.tipo] for divergencia in comparar_documentos(caso)]
+    for documento in documentos_faltando(caso):
+        motivos.append(f"falta o documento: {documento}")
+    if problema == Problema.INCERTO:
+        motivos.append("não dá para entender a anotação, confirme com quem recebeu")
+    elif problema != Problema.NENHUM:
+        provado = problema_na_entrega_provado(caso, leitura)
+        complemento = "com provas" if provado else "ainda sem todas as provas"
+        motivos.append(f"possível {NOME_PROBLEMA[problema]}, {complemento}")
+    if caso.recebimento and caso.recebimento.anotacao and leitura is None:
+        motivos.append("anotação não interpretada, uma pessoa precisa ler")
+
+    texto = "; ".join(motivos)
+    if recomendacao == Recomendacao.ENCAMINHAR:
+        texto = f"o prazo de recusa venceu, mas há problema: {texto}"
+    return texto[0].upper() + texto[1:] + "."
+
+
+def montar_alertas(caso: Caso, leitura: LeituraAnotacao | None, prazo: SituacaoPrazo) -> list[str]:
+    alertas = []
+    if prazo == SituacaoPrazo.URGENTE:
+        alertas.append("Prazo de recusa perto do fim.")
+    if leitura and leitura.tenta_dar_ordem:
+        alertas.append("A anotação tenta dar uma ordem ao sistema. A ordem foi ignorada.")
+    if caso.recebimento and caso.recebimento.quantidade_avariada is None:
+        alertas.append("Ninguém registrou a quantidade avariada na conferência.")
+    for divergencia in comparar_documentos(caso):
+        if divergencia.valor is not None and divergencia.valor < 0:
+            alertas.append(f"Diferença a nosso favor: {NOME_DIVERGENCIA[divergencia.tipo]}.")
+    return alertas
+
+
+def gerar_html(caso: Caso, hoje: date, leitura: LeituraAnotacao | None) -> str:
+    recomendacao = recomendar(caso, hoje, leitura)
+    dias = dias_para_recusa(caso.duplicata.data_apresentacao, hoje)
+    prazo = situacao_do_prazo(dias)
+    anotacao = caso.recebimento.anotacao if caso.recebimento else None
+    trecho = leitura.trecho if leitura and leitura.trecho else ""
+    # partition separa o texto em três partes: antes do trecho, o trecho e depois dele.
+    antes, marcado, depois = (anotacao or "").partition(trecho) if trecho else (anotacao, "", "")
+
+    # autoescape: o texto da anotação aparece como texto, mesmo que contenha código HTML.
+    ambiente = Environment(loader=PackageLoader("dossie_duplicata", "."), autoescape=True)
+    return ambiente.get_template("dossie.html").render(
+        caso=caso,
+        hoje=em_data(hoje),
+        recomendacao=NOME_RECOMENDACAO[recomendacao],
+        destacar=recomendacao != Recomendacao.ACEITAR,
+        motivo=explicar(caso, leitura, recomendacao),
+        prazo=prazo_por_extenso(dias),
+        data_limite=em_data(caso.duplicata.data_apresentacao + timedelta(days=PRAZO_RECUSA_DIAS)),
+        alertas=montar_alertas(caso, leitura, prazo),
+        comparacao=montar_comparacao(caso),
+        anotacao=anotacao,
+        antes=antes,
+        marcado=marcado,
+        depois=depois,
+        provas=montar_provas(caso, problema_na_entrega(caso, leitura)),
+        opcoes=list(NOME_RECOMENDACAO.values()),
+        modelo=MODELO,
+        versao_prompt=VERSAO_PROMPT,
+    )
+
+
+def em_reais(valor: Decimal) -> str:
+    sinal = "-" if valor < 0 else ""
+    texto = f"{abs(valor):,.2f}"
+    # O Python escreve 1,234.56; aqui trocamos para 1.234,56.
+    return sinal + "R$ " + texto.replace(",", " ").replace(".", ",").replace(" ", ".")
+
+
+def em_data(data: date) -> str:
+    return data.strftime("%d/%m/%Y")
+
+
+def prazo_por_extenso(dias: int) -> str:
+    if dias < 0:
+        return "Vencido"
+    if dias == 0:
+        return "Último dia"
+    return "1 dia" if dias == 1 else f"{dias} dias"
+
+
+def salvar(caso: Caso, hoje: date, leitura: LeituraAnotacao | None, pasta: Path) -> Path:
+    pasta.mkdir(exist_ok=True)
+    pagina = pasta / f"{caso.duplicata.numero}.html"
+    pagina.write_text(gerar_html(caso, hoje, leitura), encoding="utf-8")
+    # Cópia dos dados usados: se o original mudar, dá para saber no que a sugestão se baseou.
+    registro = {
+        "gerado_em": datetime.now().isoformat(timespec="seconds"),
+        "hoje": hoje.isoformat(),
+        "caso": caso.model_dump(mode="json"),
+        "leitura": leitura and leitura.model_dump(mode="json"),
+        "recomendacao": recomendar(caso, hoje, leitura).value,
+        "modelo": MODELO,
+        "versao_prompt": VERSAO_PROMPT,
+    }
+    texto = json.dumps(registro, ensure_ascii=False, indent=2)
+    pagina.with_suffix(".json").write_text(texto, encoding="utf-8")
+    return pagina
+
+
+if __name__ == "__main__":
+    opcoes = argparse.ArgumentParser(description="Gera o dossiê de uma duplicata.")
+    opcoes.add_argument("arquivo", type=Path, help="JSON com os documentos do caso")
+    opcoes.add_argument("--hoje", type=date.fromisoformat, default=date.today())
+    escolhas = opcoes.parse_args()
+
+    caso = Caso.model_validate_json(escolhas.arquivo.read_text(encoding="utf-8"))
+    leitura = None
+    if caso.recebimento and caso.recebimento.anotacao:
+        leitura = ler_anotacao(caso.recebimento.anotacao, perguntar_ao_gemini)
+    print(f"Dossiê salvo em {salvar(caso, escolhas.hoje, leitura, Path('dossies'))}")

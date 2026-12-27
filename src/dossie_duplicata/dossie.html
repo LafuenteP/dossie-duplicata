@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossiê {{ caso.duplicata.numero }}</title>
+<style>
+  body { margin: 24px; background: #e9eaec; color: #1c1e21; font: 14px/1.45 "Segoe UI", Arial, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; background: #fff; border: 1px solid #6b7078; }
+  header, footer, .texto { padding: 8px 12px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  h1 { margin: 0; font-size: 15px; font-weight: 600; }
+  h2 { margin: 0; padding: 8px 12px; font-size: 14px; font-weight: 600; background: #dfe2e6; border-top: 1px solid #6b7078; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #b9bec5; padding: 6px 12px; text-align: left; }
+  th { background: #f2f3f5; color: #454a52; font-weight: 600; }
+  tr > :first-child { border-left: 0; }
+  tr > :last-child { border-right: 0; }
+  .numero { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .grande { font-size: 22px; font-weight: 600; white-space: nowrap; }
+  .atencao, .atencao td, mark { background: #ffe9a8; color: #4a3200; }
+  .atencao td, mark { font-weight: 600; }
+  .apoio, footer { color: #555b64; }
+  ul { margin: 0; padding: 8px 12px 8px 30px; background: #ffe9a8; color: #4a3200; border-top: 1px solid #b9bec5; }
+  .curto { white-space: nowrap; }
+  .opcao { display: inline-block; margin-right: 24px; }
+  .preencher td { height: 64px; vertical-align: top; color: #555b64; }
+  footer { font-size: 12px; }
+  .rolagem { overflow-x: auto; }
+  @media print {
+    body { margin: 0; background: #fff; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Dossiê da duplicata {{ caso.duplicata.numero }}</h1>
+    <span class="apoio">Nota {{ caso.duplicata.numero_nota }} · dados fictícios · {{ hoje }}</span>
+  </header>
+
+  <table>
+    <tr><th scope="col" class="curto">Sugestão do sistema</th><th scope="col">Motivo</th><th scope="col" class="curto">Prazo para recusar</th></tr>
+    <tr>
+      <td class="grande {{ 'atencao' if destacar }}">{{ recomendacao }}</td>
+      <td>{{ motivo }}</td>
+      <td><span class="grande">{{ prazo }}</span><br><span class="apoio">até {{ data_limite }}</span></td>
+    </tr>
+  </table>
+
+  {% if alertas %}
+  <h2>Alertas</h2>
+  <ul>
+    {% for alerta in alertas %}<li>{{ alerta }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <h2>Comparação</h2>
+  <div class="rolagem">
+  <table>
+    <tr>
+      <th scope="col">Item</th><th scope="col" class="numero">Pedido</th><th scope="col" class="numero">Nota</th>
+      <th scope="col" class="numero">Recebido</th><th scope="col" class="numero">Duplicata</th>
+      <th scope="col" class="numero">Diferença</th><th scope="col">Situação</th>
+    </tr>
+    {% for linha in comparacao %}
+    <tr{% if linha.situacao != "Confere" %} class="atencao"{% endif %}>
+      <td>{{ linha.item }}</td><td class="numero">{{ linha.pedido }}</td><td class="numero">{{ linha.nota }}</td>
+      <td class="numero">{{ linha.recebido }}</td><td class="numero">{{ linha.duplicata }}</td>
+      <td class="numero">{{ linha.diferenca }}</td><td>{{ linha.situacao }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  </div>
+
+  <h2>Anotação do recebimento</h2>
+  <div class="texto">
+    {% if anotacao %}“{{ antes }}{% if marcado %}<mark>{{ marcado }}</mark>{% endif %}{{ depois }}”
+    {% else %}<span class="apoio">Nenhuma anotação.</span>{% endif %}
+  </div>
+
+  {% if provas %}
+  <h2>Provas e documentos</h2>
+  <table>
+    <tr><th scope="col">O que</th><th scope="col">Situação</th><th scope="col">Pedir a</th></tr>
+    {% for linha in provas %}
+    <tr>
+      <td>{{ linha.prova }}</td><td{% if linha.situacao == "Falta" %} class="atencao"{% endif %}>{{ linha.situacao }}</td><td>{{ linha.pedir_a }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <h2>Decisão do financeiro</h2>
+  <div class="texto">{% for opcao in opcoes %}<span class="opcao">☐ {{ opcao }}</span>{% endfor %}</div>
+  <table class="preencher">
+    <tr><td>Por quê</td><td style="width: 26%">Nome</td><td style="width: 18%">Data</td></tr>
+  </table>
+
+  <footer>
+    {% if anotacao %}Anotação lida por {{ modelo }}, prompt {{ versao_prompt }}. {% endif %}Contas e sugestão feitas por regras.
+    A lista de provas é uma simplificação, não orientação jurídica.
+  </footer>
+</main>
+</body>
+</html>

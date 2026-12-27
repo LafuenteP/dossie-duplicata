@@ -1,0 +1,30 @@
+{
+  "pedido": {
+    "numero": "P-001",
+    "quantidade": 100,
+    "preco_unitario": "50.00",
+    "prazo_pagamento_dias": 30,
+    "risco_transporte": null
+  },
+  "nota": {
+    "numero": "N-001",
+    "numero_pedido": "P-001",
+    "data_emissao": "2027-01-07",
+    "quantidade": 100,
+    "preco_unitario": "50.00"
+  },
+  "duplicata": {
+    "numero": "D-001",
+    "numero_nota": "N-001",
+    "valor": "5000.00",
+    "vencimento": "2027-02-06",
+    "data_apresentacao": "2027-01-08"
+  },
+  "recebimento": {
+    "numero_pedido": "P-001",
+    "data_recebimento": "2027-01-10",
+    "quantidade_recebida": 92,
+    "quantidade_avariada": 8,
+    "anotacao": "8 caixas molhadas, motorista não quis esperar"
+  }
+}
