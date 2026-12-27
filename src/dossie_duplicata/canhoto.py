@@ -58,10 +58,15 @@ def copiar_canhoto(foto: Imagem, perguntar: Callable[[Imagem], str]) -> LeituraC
 
 def mostrar_foto_ao_gemini(foto: Path) -> str:
     """Envia a foto ao Gemini e devolve o texto da resposta, ainda sem validar."""
+    return mostrar_imagem_ao_gemini(foto.read_bytes(), tipo_da_foto(foto))
+
+
+def tipo_da_foto(foto: Path) -> str:
+    """Descobre o tipo pelo nome do arquivo, ou avisa que o formato não serve."""
     tipo = TIPO_DA_IMAGEM.get(foto.suffix.lower())
     if tipo is None:
         raise ValueError(f"Formato de foto não aceito: {foto.suffix}. Use JPG ou PNG.")
-    return mostrar_imagem_ao_gemini(foto.read_bytes(), tipo)
+    return tipo
 
 
 def mostrar_imagem_ao_gemini(dados: bytes, tipo: str = "image/jpeg") -> str:

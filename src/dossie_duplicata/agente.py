@@ -73,7 +73,9 @@ def perguntar_ao_gemini(anotacao: str) -> str:
     return chamar_gemini(f"Anotação do recebimento:\n{anotacao}", INSTRUCOES, LeituraAnotacao)
 
 
-def chamar_gemini(conteudo: str | list, instrucoes: str, formato: type[BaseModel]) -> str:
+def chamar_gemini(
+    conteudo: str | list, instrucoes: str, formato: type[BaseModel], modelo: str = MODELO
+) -> str:
     """Faz uma chamada ao Gemini pedindo a resposta em JSON, no formato indicado."""
     load_dotenv()
     chave = os.environ.get("GEMINI_API_KEY")
@@ -83,7 +85,7 @@ def chamar_gemini(conteudo: str | list, instrucoes: str, formato: type[BaseModel
     opcoes = {"retry_options": ESPERA_SE_OCUPADO}
     with genai.Client(api_key=chave, http_options=opcoes) as cliente:
         resposta = cliente.models.generate_content(
-            model=MODELO,
+            model=modelo,
             contents=conteudo,
             config={
                 "system_instruction": instrucoes,
