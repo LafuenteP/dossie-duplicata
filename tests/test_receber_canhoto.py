@@ -1,8 +1,10 @@
 from datetime import date
 
 import pytest
+from google.genai.errors import APIError
 from PIL import Image
 
+from dossie_duplicata import receber_canhoto
 from dossie_duplicata.avaliacao import ARQUIVO_CASOS
 from dossie_duplicata.canhoto import LeituraCanhoto, RegistroCanhoto
 from dossie_duplicata.dossie import gerar_html, salvar
@@ -113,3 +115,13 @@ def test_dossie_mostra_a_foto_e_guarda_quem_conferiu(caso, tmp_path):
     assert "Ninguém conferiu: compare com a foto" in html
     pagina = salvar(caso, HOJE, FALTA, tmp_path, registro)
     assert '"quem_conferiu": "Ana"' in pagina.with_suffix(".json").read_text(encoding="utf-8")
+
+
+def test_inspetor_sem_cota_chama_uma_pessoa(caso, monkeypatch, tmp_path):
+    def sem_cota(foto, perguntar):
+        raise APIError(429, {"error": {"message": "sem cota"}})
+
+    monkeypatch.setattr(receber_canhoto, "inspecionar", sem_cota)
+    exame = receber_canhoto.inspecionar_se_der(tmp_path / "foto.jpg")
+    assert exame is None
+    assert len(achar_duvidas(caso, CANHOTO, exame)) == 2

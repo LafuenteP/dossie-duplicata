@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
+from google.genai.errors import APIError
+
 from dossie_duplicata.agente import ler_anotacao, perguntar_ao_gemini
 from dossie_duplicata.canhoto import (
     LeituraCanhoto,
@@ -30,6 +32,7 @@ from dossie_duplicata.modelos import Caso, LeituraAnotacao, Problema, Prova, Rec
 from dossie_duplicata.recomendacao import problema_na_entrega, recomendar
 from dossie_duplicata.releitura import ler_caso
 
+SERVICO_INDISPONIVEL = (429, 503)  # sem cota ou ocupado
 SEM_PROBLEMA_CLARO = (Problema.NENHUM, Problema.INCERTO)
 
 
@@ -154,6 +157,17 @@ def vale_como_ressalva(
     return True, "A observação relata o problema, e os números foram conferidos."
 
 
+def inspecionar_se_der(foto: Path) -> Inspecao | None:
+    """Chama o inspetor. Se ele estiver ocupado ou sem cota, uma pessoa confere tudo."""
+    try:
+        return inspecionar(foto, mostrar_foto_ao_inspetor)
+    except APIError as erro:
+        if erro.code not in SERVICO_INDISPONIVEL:
+            raise
+        print("O inspetor não está disponível agora, então você vai conferir os dois números.")
+        return None
+
+
 def perguntar_na_tela(duvida: Duvida) -> str:
     """Pede para a pessoa olhar a foto e digitar o que está no papel."""
     nome = "o pedido" if duvida.campo == "pedido" else "a quantidade recebida"
@@ -182,7 +196,7 @@ if __name__ == "__main__":
     print(f"Antes da foto: {NOME_RECOMENDACAO[recomendar(antes, escolhas.hoje, leitura_antes)]}")
 
     lido = copiar_canhoto(escolhas.foto, mostrar_foto_ao_gemini) or LeituraCanhoto()
-    exame_da_foto = inspecionar(escolhas.foto, mostrar_foto_ao_inspetor)
+    exame_da_foto = inspecionar_se_der(escolhas.foto)
     pendentes = achar_duvidas(antes, lido, exame_da_foto)
     if not pendentes:
         print("Números lidos sem dúvida.")

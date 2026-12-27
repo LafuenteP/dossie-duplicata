@@ -14,3 +14,6 @@ dossies/
 
 # Criado por extensão do VS Code
 .github/modernize/
+
+# Medição interrompida
+resultados/parcial_*.json

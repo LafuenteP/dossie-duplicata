@@ -2,14 +2,17 @@ import json
 from pathlib import Path
 
 import pytest
+from google.genai.errors import APIError
 
 from dossie_duplicata import avaliacao_canhoto
 from dossie_duplicata.avaliacao import Grupo
 from dossie_duplicata.avaliacao_canhoto import (
     NotaCampo,
     achar_foto,
+    canhotos_sem_gabarito,
     carregar_gabarito,
     dar_nota,
+    medir_grupo,
     mostrar_cascata,
     semelhanca,
 )
@@ -92,3 +95,45 @@ def test_cascata_conta_os_erros_que_ninguem_veria(capsys):
     assert "lidos errado: 2, e o inspetor pegou 1" in saida
     assert "passariam sem ninguém ver: 1" in saida
     assert "vazios, que sempre vão para uma pessoa: 1" in saida
+
+
+@pytest.fixture
+def pasta_com_duas_fotos(tmp_path, monkeypatch):
+    monkeypatch.setattr(avaliacao_canhoto, "PASTA_FOTOS", tmp_path / "fotos")
+    monkeypatch.setattr(avaliacao_canhoto, "PASTA_RESULTADOS", tmp_path / "resultados")
+    (tmp_path / "fotos" / "final").mkdir(parents=True)
+    (tmp_path / "fotos" / "C").mkdir()
+    for nome in ("C1_Boa.jpg", "C1_Ruim.jpg"):
+        (tmp_path / "fotos" / "C" / nome).touch()
+    gabarito = "C1 | P-1 | 1 | texto | falta\nD1 | P-2 | 2 | ESCREVA AQUI | falta\n"
+    (tmp_path / "fotos" / "final" / "gabarito.txt").write_text(gabarito, encoding="utf-8")
+
+
+def test_sem_cota_guarda_e_depois_continua_de_onde_parou(pasta_com_duas_fotos):
+    medidas = []
+
+    def medir_uma_e_parar(gabarito, qualidade, foto):
+        if medidas:
+            raise APIError(429, {"error": {"message": "sem cota"}})
+        medidas.append(qualidade)
+        return {"canhoto": gabarito.canhoto, "qualidade": qualidade}
+
+    def medir_sem_parar(gabarito, qualidade, foto):
+        medidas.append(qualidade)
+        return {"canhoto": gabarito.canhoto, "qualidade": qualidade}
+
+    assert medir_grupo(Grupo.FINAL, medir_uma_e_parar) is None
+    assert len(medir_grupo(Grupo.FINAL, medir_sem_parar)) == 2
+    assert medidas == ["boa", "ruim"]  # nenhuma foto foi medida duas vezes
+
+
+def test_outro_erro_da_api_nao_e_escondido(pasta_com_duas_fotos):
+    def chave_errada(gabarito, qualidade, foto):
+        raise APIError(400, {"error": {"message": "chave"}})
+
+    with pytest.raises(APIError):
+        medir_grupo(Grupo.FINAL, chave_errada)
+
+
+def test_avisa_o_que_falta_no_gabarito(pasta_com_duas_fotos):
+    assert canhotos_sem_gabarito(Grupo.FINAL) == ["D1"]

@@ -5,11 +5,14 @@ As fotos ficam fora do repositório, em uma pasta `fotos` ao lado dele.
 
 import argparse
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 from difflib import SequenceMatcher
 from enum import Enum
 from pathlib import Path
+
+from google.genai.errors import APIError
 
 from dossie_duplicata.agente import MODELO, VERSAO_PROMPT
 from dossie_duplicata.avaliacao import PASTA_RESULTADOS, RAIZ, Grupo, ler_com_llm
@@ -31,6 +34,7 @@ from dossie_duplicata.modelos import Problema
 PASTA_FOTOS = RAIZ.parent / "fotos"
 MARCA_SEM_PREENCHER = "ESCREVA AQUI"
 QUALIDADES = ("boa", "ruim")
+COTA_ESGOTADA = 429
 
 
 @dataclass(frozen=True)
@@ -62,6 +66,16 @@ def carregar_gabarito(grupo: Grupo) -> list[Gabarito]:
         canhoto, pedido, quantidade, observacao, problema = [p.strip() for p in linha.split("|")]
         gabaritos.append(Gabarito(canhoto, pedido, int(quantidade), observacao, Problema(problema)))
     return gabaritos
+
+
+def canhotos_sem_gabarito(grupo: Grupo) -> list[str]:
+    """Os canhotos que ainda esperam uma pessoa copiar o que está no papel."""
+    linhas = (PASTA_FOTOS / grupo.value / "gabarito.txt").read_text(encoding="utf-8").splitlines()
+    return [
+        linha.split("|")[0].strip()
+        for linha in linhas
+        if MARCA_SEM_PREENCHER in linha and not linha.startswith("#")
+    ]
 
 
 def achar_foto(canhoto: str, qualidade: str) -> Path | None:
@@ -166,37 +180,95 @@ def mostrar_cascata(resultados: list[dict]) -> None:
     print(f"  vazios, que sempre vão para uma pessoa: {vazios}")
 
 
-if __name__ == "__main__":
-    opcoes = argparse.ArgumentParser(description="Mede a leitura de canhotos fotografados.")
-    opcoes.add_argument("--final", action="store_true", help="usa as fotos finais, uma vez só")
-    grupo_escolhido = Grupo.FINAL if opcoes.parse_args().final else Grupo.AJUSTE
-    if grupo_escolhido == Grupo.FINAL and list(PASTA_RESULTADOS.glob("canhoto_final_*.json")):
-        opcoes.exit(message="A medição final das fotos já foi feita. Ela só vale uma vez.\n")
-
-    medidos = []
-    for gabarito in carregar_gabarito(grupo_escolhido):
-        for qualidade in QUALIDADES:
-            foto = achar_foto(gabarito.canhoto, qualidade)
-            if foto is None:
-                print(f"Sem foto {qualidade} do canhoto {gabarito.canhoto}.")
-                continue
-            medidos.append(medir(gabarito, qualidade, foto))
-    if not medidos:
-        opcoes.exit(message="Nenhuma foto com gabarito preenchido.\n")
-    mostrar(medidos)
-
-    agora = datetime.now()
-    registro = {
-        "data": agora.isoformat(timespec="seconds"),
-        "grupo": grupo_escolhido.value,
+def versoes(grupo: Grupo) -> dict:
+    """O que identifica uma medição. Mudou algo aqui, as fotos já medidas não valem mais."""
+    return {
+        "grupo": grupo.value,
         "modelo": MODELO,
         "versao_prompt_canhoto": VERSAO_PROMPT_CANHOTO,
         "versao_prompt_anotacao": VERSAO_PROMPT,
         "modelo_inspetor": MODELO_INSPETOR,
         "versao_prompt_inspetor": VERSAO_PROMPT_INSPETOR,
-        "fotos": medidos,
     }
-    PASTA_RESULTADOS.mkdir(exist_ok=True)
-    arquivo = PASTA_RESULTADOS / f"canhoto_{grupo_escolhido.value}_{agora:%Y%m%d_%H%M%S}.json"
-    arquivo.write_text(json.dumps(registro, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\nSalvo em {arquivo.relative_to(RAIZ)}")
+
+
+def retomar(parcial: Path, identidade: dict) -> list[dict]:
+    """Devolve as fotos que já tinham sido medidas com os mesmos modelos e prompts."""
+    if not parcial.exists():
+        return []
+    registro = json.loads(parcial.read_text(encoding="utf-8"))
+    fotos = registro.pop("fotos")
+    return fotos if registro == identidade else []
+
+
+def guardar(arquivo: Path, conteudo: dict) -> None:
+    """Grava o registro da medição."""
+    arquivo.parent.mkdir(exist_ok=True)
+    arquivo.write_text(json.dumps(conteudo, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def medir_grupo(grupo: Grupo, medir_foto: Callable = medir) -> list[dict] | None:
+    """Mede as fotos que faltam e guarda cada uma na hora.
+
+    Devolve None se a cota da API acabar no meio. Rodar de novo continua de onde parou, então
+    cada foto da medição final é medida uma vez só.
+    """
+    parcial = PASTA_RESULTADOS / f"parcial_canhoto_{grupo.value}.json"
+    identidade = versoes(grupo)
+    medidas = retomar(parcial, identidade)
+    feitas = {(foto["canhoto"], foto["qualidade"]) for foto in medidas}
+    fotos = [
+        (gabarito, qualidade, foto)
+        for gabarito in carregar_gabarito(grupo)
+        for qualidade in QUALIDADES
+        if (foto := achar_foto(gabarito.canhoto, qualidade))
+    ]
+    for gabarito, qualidade, foto in fotos:
+        if (gabarito.canhoto, qualidade) in feitas:
+            continue
+        try:
+            medidas.append(medir_foto(gabarito, qualidade, foto))
+        except APIError as erro:
+            if erro.code != COTA_ESGOTADA:
+                raise
+            # O placar parcial não aparece: ver o resultado no meio seria espiar a final.
+            print(f"A cota da API acabou: {len(medidas)} de {len(fotos)} fotos medidas.")
+            print("O que já foi medido está guardado. Rode de novo quando a cota voltar.")
+            return None
+        guardar(parcial, identidade | {"fotos": medidas})
+        print(f"{len(medidas)} de {len(fotos)} fotos medidas.")
+    return medidas
+
+
+if __name__ == "__main__":
+    opcoes = argparse.ArgumentParser(description="Mede a leitura de canhotos fotografados.")
+    opcoes.add_argument("--final", action="store_true", help="usa as fotos finais, uma vez só")
+    grupo_escolhido = Grupo.FINAL if opcoes.parse_args().final else Grupo.AJUSTE
+    if grupo_escolhido == Grupo.FINAL:
+        if list(PASTA_RESULTADOS.glob("canhoto_final_*.json")):
+            opcoes.exit(1, "A medição final das fotos já foi feita. Ela só vale uma vez.\n")
+        faltam = canhotos_sem_gabarito(grupo_escolhido)
+        if faltam:
+            opcoes.exit(
+                1,
+                f"Falta preencher o gabarito de: {', '.join(faltam)}.\n"
+                "Se uma folha não vai ser usada, apague as linhas dela.\n",
+            )
+
+    resultados_medidos = medir_grupo(grupo_escolhido)
+    if resultados_medidos is None:
+        opcoes.exit(1)
+    if not resultados_medidos:
+        opcoes.exit(1, "Nenhuma foto com gabarito preenchido.\n")
+    mostrar(resultados_medidos)
+
+    agora = datetime.now()
+    destino = PASTA_RESULTADOS / f"canhoto_{grupo_escolhido.value}_{agora:%Y%m%d_%H%M%S}.json"
+    guardar(
+        destino,
+        {"data": agora.isoformat(timespec="seconds")}
+        | versoes(grupo_escolhido)
+        | {"fotos": resultados_medidos},
+    )
+    (PASTA_RESULTADOS / f"parcial_canhoto_{grupo_escolhido.value}.json").unlink()
+    print(f"\nSalvo em {destino.relative_to(RAIZ)}")
