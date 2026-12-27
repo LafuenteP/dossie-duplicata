@@ -19,7 +19,9 @@ flowchart TD
   F -->|números batem e relato sem problema| H
   F --> R{Avaria provada e risco nosso?}
   R -->|sim| H
-  R -->|não| P{Prazo de recusa venceu?}
+  R -->|não| S{Avaria ou falta em até 1%?}
+  S -->|sim, com cuidado| H
+  S -->|não| P{Prazo de recusa venceu?}
   P -->|sim| M[Dossiê: encaminhar]
   P -->|não| G{6. Há motivo e provas?}
   G -->|sim| I[Dossiê: recusar]
@@ -54,7 +56,8 @@ flowchart TD
 1. **Falta prova:** o sistema para, diz o que falta e a quem pedir.
 2. **Prazo de recusa perto do fim:** avisa o financeiro com urgência. **Se já venceu e há problema:** a saída é "encaminhar" ao financeiro, que pode acionar o jurídico.
 3. **Anotação que não dá para entender:** o sistema não supõe que está tudo certo e pede confirmação ao recebimento.
-4. **Fontes que discordam entre si ou trecho que não existe na anotação:** uma pessoa revisa.
+4. **Anotação e contagem se contradizem:** o problema na entrega não vira recusa. O sistema pede nova conferência.
+5. **Fontes que discordam entre si ou trecho que não existe na anotação:** uma pessoa revisa.
 
 ## Perguntas
 **Onde o processo fica parado?**

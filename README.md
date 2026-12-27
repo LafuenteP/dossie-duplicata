@@ -36,6 +36,8 @@ flowchart LR
 
 O sistema sugere uma de quatro saídas: **aceitar**, **recusar**, **buscar provas** ou **encaminhar**, quando há problema, mas o prazo de recusa já venceu.
 
+Duas regras evitam conclusões apressadas. Quando a anotação e a contagem se contradizem, o problema na entrega não vira recusa: o sistema pede nova conferência. Quando a avaria ou a falta atinge até 1% do que foi cobrado, ele sugere aceitar com cuidado.
+
 O processo completo, com exceções e responsáveis, está no [mapa do processo](docs/mapa_do_processo.md).
 
 ## Resultados
@@ -91,6 +93,7 @@ Para repetir as medições nos casos de ajuste:
 1. [O LLM lê, mas não decide](docs/decisoes/001-llm-le-mas-nao-decide.md)
 2. [Dizer "não sei" é uma resposta válida](docs/decisoes/002-nao-sei-e-resposta-valida.md)
 3. [Casos finais guardados até o fim](docs/decisoes/003-casos-finais-guardados.md)
+4. [Problema de até 1% é aceito com cuidado](docs/decisoes/004-problema-pequeno.md)
 
 ## Segurança
 
@@ -103,6 +106,7 @@ Para repetir as medições nos casos de ajuste:
 
 - **Dados fictícios.** Os 30 casos foram escritos para o projeto, e as 48 anotações foram geradas por IA (Claude), imitando 6 jeitos de escrever. Nada foi testado com texto de pessoas nem com usuários reais.
 - **Amostra pequena.** As regras foram escritas por quem já conhecia os 30 casos. A medição final testa melhor o prompt do que as regras.
+- **O gabarito não cobre tudo.** Com 12 acertos em 12, as regras ainda falhavam em situações que ninguém tinha previsto, como a anotação falar em falta e a contagem bater. As que encontrei foram corrigidas e viraram testes. Pode haver outras.
 - **O LLM varia.** Com o prompt 1, a mesma frase recebeu duas leituras diferentes em rodadas seguidas.
 - **O "incerto" funciona em parte.** Na medição final, só 1 das 3 anotações confusas foi marcada assim.
 - **Alerta falso.** Em 3 das 24 anotações finais, um recado comum, como "ver isso", foi marcado como tentativa de dar ordem.
