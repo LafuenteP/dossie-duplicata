@@ -36,7 +36,7 @@ flowchart LR
 
 O sistema sugere uma de quatro saídas: **aceitar**, **recusar**, **buscar provas** ou **encaminhar**, quando há problema, mas o prazo de recusa já venceu.
 
-Duas regras evitam conclusões apressadas. Quando a anotação e a contagem se contradizem, o problema na entrega não vira recusa: o sistema pede nova conferência. Quando a avaria ou a falta atinge até 1% do que foi cobrado, ele sugere aceitar com cuidado.
+Duas regras evitam conclusões apressadas. Quando a anotação e a contagem se contradizem, o LLM lê de novo, até três vezes, e vale a maioria. Se a contradição continua, o problema na entrega não vira recusa: o sistema pede nova conferência. Quando a avaria ou a falta atinge até 1% do que foi cobrado, ele sugere aceitar com cuidado.
 
 O processo completo, com exceções e responsáveis, está no [mapa do processo](docs/mapa_do_processo.md).
 

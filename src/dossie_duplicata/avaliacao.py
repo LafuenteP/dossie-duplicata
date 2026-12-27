@@ -11,6 +11,7 @@ from pathlib import Path
 from dossie_duplicata.agente import MODELO, VERSAO_PROMPT, ler_anotacao, perguntar_ao_gemini
 from dossie_duplicata.modelos import Caso, Documento, LeituraAnotacao, Problema, Recomendacao
 from dossie_duplicata.recomendacao import recomendar
+from dossie_duplicata.releitura import ler_caso
 
 RAIZ = Path(__file__).parent.parent.parent
 ARQUIVO_CASOS = RAIZ / "dados" / "casos.json"
@@ -92,9 +93,7 @@ def avaliar(
     """
     resultados = []
     for teste in casos:
-        leitura = None
-        if teste.caso.recebimento and teste.caso.recebimento.anotacao:
-            leitura = ler(teste.caso.recebimento.anotacao)
+        leitura = ler_caso(teste.caso, ler)
         recomendado = recomendar(teste.caso, teste.hoje, leitura)
         nota = dar_nota(recomendado, teste.esperado)
         resultados.append(Resultado(teste, leitura, recomendado, nota))

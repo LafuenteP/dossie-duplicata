@@ -36,6 +36,7 @@ from dossie_duplicata.regras import (
     documentos_faltando,
     situacao_do_prazo,
 )
+from dossie_duplicata.releitura import ler_caso
 
 NOME_RECOMENDACAO = {
     Recomendacao.ACEITAR: "Aceitar",
@@ -343,7 +344,5 @@ if __name__ == "__main__":
     escolhas = opcoes.parse_args()
 
     caso = Caso.model_validate_json(escolhas.arquivo.read_text(encoding="utf-8"))
-    leitura = None
-    if caso.recebimento and caso.recebimento.anotacao:
-        leitura = ler_anotacao(caso.recebimento.anotacao, perguntar_ao_gemini)
+    leitura = ler_caso(caso, lambda anotacao: ler_anotacao(anotacao, perguntar_ao_gemini))
     print(f"Dossiê salvo em {salvar(caso, escolhas.hoje, leitura, Path('dossies'))}")
