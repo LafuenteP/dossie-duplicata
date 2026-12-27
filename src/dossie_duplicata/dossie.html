@@ -92,17 +92,20 @@
   </div>
   <table>
     <tr><th scope="col">Campo</th><th scope="col">Lido na foto</th><th scope="col">Conferido</th></tr>
-    {% for nome, campo in [("Pedido", "pedido"), ("Quantidade recebida", "quantidade_recebida"), ("Observação", "observacao")] %}
+    {% for nome, campo in [("Pedido", "pedido"), ("Quantidade recebida", "quantidade_recebida")] %}
     {% set lido = canhoto.lido[campo] %}{% set certo = canhoto.confirmado[campo] %}
     <tr>
       <td>{{ nome }}</td><td>{{ "não deu para ler" if lido is none else lido }}</td>
       <td{% if lido != certo %} class="atencao"{% endif %}>{{ "–" if certo is none else certo }}</td>
     </tr>
     {% endfor %}
+    <tr>
+      <td>Observação</td><td>{{ canhoto.lido.observacao or "–" }}</td><td>Ninguém conferiu: compare com a foto</td>
+    </tr>
   </table>
   <div class="texto">
     Vale como ressalva: <strong>{{ "sim" if canhoto.vale_como_ressalva else "não" }}</strong>. {{ canhoto.motivo }}<br>
-    <span class="apoio">Quem conferiu: {{ canhoto.quem }}. A observação foi copiada pelo sistema: compare com a foto.</span>
+    <span class="apoio">Quem conferiu os números: {{ canhoto.quem }}.</span>
   </div>
   {% endif %}
 

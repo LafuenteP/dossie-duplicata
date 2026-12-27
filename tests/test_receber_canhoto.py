@@ -108,6 +108,8 @@ def test_dossie_mostra_a_foto_e_guarda_quem_conferiu(caso, tmp_path):
     Image.new("RGB", (300, 100), "white").save(foto)
     lido = LeituraCanhoto(pedido="P-271", quantidade_recebida=83, observacao="faltou")
     registro = RegistroCanhoto(foto, lido, CANHOTO, ("quantidade: rasura",), "Ana", True, "ok")
-    assert "data:image/jpeg;base64," in gerar_html(caso, HOJE, FALTA, registro)
+    html = gerar_html(caso, HOJE, FALTA, registro)
+    assert "data:image/jpeg;base64," in html
+    assert "Ninguém conferiu: compare com a foto" in html
     pagina = salvar(caso, HOJE, FALTA, tmp_path, registro)
     assert '"quem_conferiu": "Ana"' in pagina.with_suffix(".json").read_text(encoding="utf-8")

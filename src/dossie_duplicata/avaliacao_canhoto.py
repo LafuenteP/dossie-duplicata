@@ -1,4 +1,4 @@
-"""Mede a leitura de canhotos fotografados, separando copiar de entender.
+"""Mede a leitura de canhotos fotografados: copiar, desconfiar e entender.
 
 As fotos ficam fora do repositório, em uma pasta `fotos` ao lado dele.
 """
@@ -18,6 +18,13 @@ from dossie_duplicata.canhoto import (
     LeituraCanhoto,
     copiar_canhoto,
     mostrar_foto_ao_gemini,
+)
+from dossie_duplicata.inspetor import (
+    MODELO_INSPETOR,
+    VERSAO_PROMPT_INSPETOR,
+    inspecionar,
+    merece_duvida,
+    mostrar_foto_ao_inspetor,
 )
 from dossie_duplicata.modelos import Problema
 
@@ -83,9 +90,10 @@ def semelhanca(lido: str | None, esperado: str) -> float:
 
 
 def medir(gabarito: Gabarito, qualidade: str, foto: Path) -> dict:
-    """Copia a foto, interpreta a observação e compara tudo com o gabarito."""
+    """Passa a foto pelo leitor e pelo inspetor e compara tudo com o gabarito."""
     copia = copiar_canhoto(foto, mostrar_foto_ao_gemini) or LeituraCanhoto()
     leitura = ler_com_llm(copia.observacao) if copia.observacao else None
+    inspecao = inspecionar(foto, mostrar_foto_ao_inspetor)
     return {
         "canhoto": gabarito.canhoto,
         "qualidade": qualidade,
@@ -97,6 +105,12 @@ def medir(gabarito: Gabarito, qualidade: str, foto: Path) -> dict:
         },
         "copia": copia.model_dump(mode="json"),
         "leitura": leitura and leitura.model_dump(mode="json"),
+        "inspecao": inspecao and inspecao.model_dump(mode="json"),
+        # Sem resposta do inspetor, a dúvida fica e uma pessoa confere.
+        "duvida_pedido": inspecao is None or merece_duvida(inspecao.pedido, copia.pedido),
+        "duvida_quantidade": (
+            inspecao is None or merece_duvida(inspecao.quantidade, copia.quantidade_recebida)
+        ),
         "nota_pedido": dar_nota(copia.pedido, gabarito.pedido).value,
         "nota_quantidade": dar_nota(copia.quantidade_recebida, gabarito.quantidade).value,
         "semelhanca": round(semelhanca(copia.observacao, gabarito.observacao), 2),
@@ -110,8 +124,12 @@ def mostrar(resultados: list[dict]) -> None:
         copia = resultado["copia"]
         problema = resultado["leitura"]["problema"] if resultado["leitura"] else "nada"
         print(f"\n{resultado['canhoto']} {resultado['qualidade']}")
-        print(f"  pedido      {resultado['nota_pedido']:<7} {copia['pedido']}")
-        print(f"  quantidade  {resultado['nota_quantidade']:<7} {copia['quantidade_recebida']}")
+        for campo, lido in (
+            ("pedido", copia["pedido"]),
+            ("quantidade", copia["quantidade_recebida"]),
+        ):
+            duvida = "  <- inspetor desconfiou" if resultado[f"duvida_{campo}"] else ""
+            print(f"  {campo:<11} {resultado[f'nota_{campo}']:<7} {lido}{duvida}")
         print(f"  observação  {resultado['semelhanca']:<7.0%} {copia['observacao']}")
         certo = "certo" if resultado["problema_certo"] else "errado"
         print(f"  problema    {certo:<7} {problema}")
@@ -128,6 +146,24 @@ def mostrar(resultados: list[dict]) -> None:
         media = sum(resultado["semelhanca"] for resultado in grupo) / len(grupo)
         print(f"  observação  {media:.0%} de semelhança em média")
         print(f"  problema    {sum(r['problema_certo'] for r in grupo)} certos de {len(grupo)}")
+    mostrar_cascata(resultados)
+
+
+def mostrar_cascata(resultados: list[dict]) -> None:
+    """Conta o que importa: erros que ninguém veria e pessoas chamadas à toa."""
+    campos = [
+        (resultado[f"nota_{campo}"], resultado[f"duvida_{campo}"])
+        for resultado in resultados
+        for campo in ("pedido", "quantidade")
+    ]
+    errados = [duvida for nota, duvida in campos if nota == NotaCampo.ERRADO.value]
+    certos = [duvida for nota, duvida in campos if nota == NotaCampo.CERTO.value]
+    vazios = len(campos) - len(errados) - len(certos)
+    print(f"\nCascata, {len(campos)} números")
+    print(f"  lidos errado: {len(errados)}, e o inspetor pegou {sum(errados)}")
+    print(f"  passariam sem ninguém ver: {len(errados) - sum(errados)}")
+    print(f"  lidos certo: {len(certos)}, e o inspetor desconfiou à toa de {sum(certos)}")
+    print(f"  vazios, que sempre vão para uma pessoa: {vazios}")
 
 
 if __name__ == "__main__":
@@ -156,6 +192,8 @@ if __name__ == "__main__":
         "modelo": MODELO,
         "versao_prompt_canhoto": VERSAO_PROMPT_CANHOTO,
         "versao_prompt_anotacao": VERSAO_PROMPT,
+        "modelo_inspetor": MODELO_INSPETOR,
+        "versao_prompt_inspetor": VERSAO_PROMPT_INSPETOR,
         "fotos": medidos,
     }
     PASTA_RESULTADOS.mkdir(exist_ok=True)

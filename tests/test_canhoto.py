@@ -10,6 +10,7 @@ from dossie_duplicata.avaliacao_canhoto import (
     achar_foto,
     carregar_gabarito,
     dar_nota,
+    mostrar_cascata,
     semelhanca,
 )
 from dossie_duplicata.canhoto import copiar_canhoto, mostrar_foto_ao_gemini
@@ -75,3 +76,19 @@ def test_acha_a_foto_sem_ligar_para_maiusculas(tmp_path, monkeypatch):
     assert achar_foto("B1", "boa").name == "B1_Boa.jpg"
     assert achar_foto("B1", "ruim") is None
     assert achar_foto("D1", "boa") is None
+
+
+def test_cascata_conta_os_erros_que_ninguem_veria(capsys):
+    def foto(nota_quantidade, duvida_quantidade):
+        return {
+            "nota_pedido": "certo",
+            "duvida_pedido": False,
+            "nota_quantidade": nota_quantidade,
+            "duvida_quantidade": duvida_quantidade,
+        }
+
+    mostrar_cascata([foto("errado", True), foto("errado", False), foto("vazio", True)])
+    saida = capsys.readouterr().out
+    assert "lidos errado: 2, e o inspetor pegou 1" in saida
+    assert "passariam sem ninguém ver: 1" in saida
+    assert "vazios, que sempre vão para uma pessoa: 1" in saida
