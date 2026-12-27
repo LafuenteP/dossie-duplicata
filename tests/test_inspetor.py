@@ -13,6 +13,8 @@ FOTO = Path("qualquer.jpg")
     [
         (False, ["150"], 150, False),
         (False, ["p - 271"], "P-271", False),
+        (False, ["p - 271", "271"], "P-271", False),
+        (False, ["63 caixas", "63"], 63, False),
         (False, ["250", "150"], 250, True),  # mais de uma leitura possível
         (False, ["150"], 250, True),  # discorda do leitor
         (True, ["P-219"], "P-219", True),  # rasura

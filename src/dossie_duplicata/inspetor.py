@@ -63,13 +63,13 @@ def inspecionar(foto: Path, perguntar: Callable[[Path], str]) -> Inspecao | None
 
 def merece_duvida(exame: Exame, lido: str | int | None) -> bool:
     """Há dúvida se existe rasura, mais de uma leitura possível ou desacordo com o leitor."""
-    possiveis = {normalizar(possivel) for possivel in exame.possiveis}
-    return exame.rasura or possiveis != {normalizar(lido)}
+    possiveis = {so_algarismos(possivel) for possivel in exame.possiveis}
+    return exame.rasura or possiveis != {so_algarismos(lido)}
 
 
-def normalizar(valor: str | int | None) -> str:
-    """Tira espaços e diferenças de maiúsculas para comparar leituras."""
-    return str(valor).replace(" ", "").upper()
+def so_algarismos(valor: str | int | None) -> str:
+    """Deixa só os algarismos: "P-271" e "271", ou "63 caixas" e "63", são a mesma leitura."""
+    return "".join(caractere for caractere in str(valor) if caractere.isdigit())
 
 
 def mostrar_foto_ao_inspetor(foto: Path, modelo: str = MODELO) -> str:
