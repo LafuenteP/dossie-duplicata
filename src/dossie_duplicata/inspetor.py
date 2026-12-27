@@ -74,6 +74,7 @@ def normalizar(valor: str | int | None) -> str:
 
 def mostrar_foto_ao_inspetor(foto: Path, modelo: str = MODELO) -> str:
     """Envia a foto com a pergunta do inspetor e devolve a resposta, ainda sem validar."""
-    imagem = types.Part.from_bytes(data=foto.read_bytes(), mime_type=tipo_da_foto(foto))
+    tipo = tipo_da_foto(foto)
+    imagem = types.Part.from_bytes(data=foto.read_bytes(), mime_type=tipo)
     pergunta = "Examine os números escritos à mão neste comprovante."
     return chamar_gemini([imagem, pergunta], INSTRUCOES_INSPETOR, Inspecao, modelo)

@@ -58,7 +58,8 @@ def copiar_canhoto(foto: Imagem, perguntar: Callable[[Imagem], str]) -> LeituraC
 
 def mostrar_foto_ao_gemini(foto: Path) -> str:
     """Envia a foto ao Gemini e devolve o texto da resposta, ainda sem validar."""
-    return mostrar_imagem_ao_gemini(foto.read_bytes(), tipo_da_foto(foto))
+    tipo = tipo_da_foto(foto)
+    return mostrar_imagem_ao_gemini(foto.read_bytes(), tipo)
 
 
 def tipo_da_foto(foto: Path) -> str:

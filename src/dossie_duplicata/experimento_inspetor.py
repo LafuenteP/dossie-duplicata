@@ -66,7 +66,7 @@ def mostrar(modelo: str, linhas: list[dict]) -> None:
 
 
 if __name__ == "__main__":
-    origem = sorted(PASTA_RESULTADOS.glob("canhoto_ajuste_*.json"))[-1]
+    origem = max(PASTA_RESULTADOS.glob("canhoto_ajuste_*.json"))
     fotos_medidas = json.loads(origem.read_text(encoding="utf-8"))["fotos"]
     por_modelo = {}
     for nome in MODELOS:
