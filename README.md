@@ -6,8 +6,11 @@ Na medição final com fotos, a IA leu errado **9 de 32** números escritos à m
 
 <img src="docs/imagens/dossie_com_foto.png" alt="Dossiê com a foto do canhoto e a sugestão de recusar" width="620">
 
+> [!TIP]
+> **Não é da área?** Abra o glossário aqui embaixo. Ele explica cada termo em uma frase.
+
 <details>
-<summary><b>Não é da área? Veja o que significa cada termo</b></summary>
+<summary><b>📖 Abrir o glossário</b></summary>
 
 | Termo | O que é |
 |---|---|
