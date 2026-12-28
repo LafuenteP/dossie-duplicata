@@ -6,6 +6,24 @@ Na medição final com fotos, a IA leu errado **9 de 32** números escritos à m
 
 <img src="docs/imagens/dossie_com_foto.png" alt="Dossiê com a foto do canhoto e a sugestão de recusar" width="620">
 
+<details>
+<summary><b>Não é da área? Veja o que significa cada termo</b></summary>
+
+| Termo | O que é |
+|---|---|
+| **Duplicata** | Documento que o vendedor emite para cobrar uma venda a prazo. O comprador pode aceitar ou, em alguns casos, recusar |
+| **Dossiê** | Aqui, a página que junta os documentos de um caso, o que não bate, as provas e a sugestão |
+| **Nota** | A nota fiscal: diz o que foi vendido, quanto e por qual preço |
+| **Recebimento** | O registro de quem conferiu a carga na chegada |
+| **Canhoto** | A parte do comprovante de entrega que quem recebe preenche e assina. Fica como prova da entrega |
+| **Ressalva** | Observação escrita no comprovante na hora da entrega, como "faltaram 17 caixas" |
+| **Avaria** | Dano na mercadoria: quebrada, molhada, estragada |
+| **LLM** | Modelo de IA que lê e escreve texto, como o Gemini. É a "IA" deste projeto |
+| **Prompt** | As instruções escritas que o LLM recebe |
+| **Gabarito** | As respostas certas, definidas por uma pessoa, usadas para medir os acertos |
+
+</details>
+
 ## O problema
 
 Uma empresa compra 100 caixas a prazo. A nota cobra 100, mas o recebimento registra 92 e anota: "8 caixas molhadas, motorista não quis esperar".
