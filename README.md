@@ -2,7 +2,7 @@
 
 Junta pedido, nota e relato do recebimento, lê até a foto do canhoto escrito à mão, encontra o que não bate e sugere o que fazer com a cobrança antes que o prazo acabe. Quem decide é uma pessoa.
 
-A IA lê, as regras decidem o que sugerir e uma pessoa decide o que fazer. Na medição final com fotos, a IA leu errado **9 de 32** números escritos à mão, e o processo em volta dela pegaria os 9.
+Na medição final com fotos, a IA leu errado **9 de 32** números escritos à mão, e o processo em volta dela pegaria os 9.
 
 <img src="docs/imagens/dossie_com_foto.png" alt="Dossiê com a foto do canhoto e a sugestão de recusar" width="620">
 
@@ -161,7 +161,7 @@ Para repetir as medições nos casos de ajuste:
 - **Cota.** No nível gratuito, o inspetor atende 20 canhotos por dia. Sem ele, a pessoa confere todos os números.
 - **Alerta falso.** Em 3 das 24 anotações finais, um recado comum foi marcado como tentativa de dar ordem. Em 8 recados escolhidos para confundir, foram todos.
 - **Um problema por anotação.** Se a carga molhou e também faltou, só um dos dois é lido.
-- **Contagem do prazo.** A lei dá 10 dias a partir da apresentação, sem dizer se são úteis ou corridos. Para a duplicata eletrônica, a Lei 13.775 aponta para o mesmo prazo. O sistema usa dias corridos, a leitura mais cautelosa, porque o prazo acaba antes. Ele também não olha feriado nem fim de semana.
+- **Contagem do prazo.** O sistema conta 10 dias corridos a partir da apresentação (Lei 5.474/1968, art. 7º, aplicada à duplicata eletrônica pelo art. 12, § 2º, da Lei 13.775/2018). A lei não diz se são úteis ou corridos. Ele não considera feriados nem fins de semana, então pode avisar antes do necessário, mas não depois.
 - **Privacidade.** O nível gratuito da API usa o conteúdo enviado para melhorar os produtos do provedor. Não serve para dados reais.
 - Só trata venda de mercadorias. A lista de provas é uma simplificação e não é orientação jurídica.
 
@@ -181,5 +181,5 @@ O que mais me surpreendeu foi os modelos entenderem até letra garranchosa, e um
 ## Fontes
 
 - [Lei nº 5.474/1968, Lei das Duplicatas](https://planalto.gov.br/ccivil_03/LEIS/L5474.htm): prazo (art. 7º), motivos de recusa (art. 8º) e cobrança sem aceite (art. 15)
-- [Lei nº 13.775/2018, duplicata escritural](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13775.htm): recusa no mesmo prazo (art. 12, § 2º)
+- [Lei nº 13.775/2018](https://www2.camara.leg.br/legin/fed/lei/2018/lei-13775-20-dezembro-2018-787500-publicacaooriginal-157047-pl.html): duplicata eletrônica, prazo e motivos de recusa (art. 12)
 - [Gemini API: preços e uso dos dados](https://ai.google.dev/pricing?hl=en)
