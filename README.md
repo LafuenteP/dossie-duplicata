@@ -12,6 +12,18 @@ Uma empresa compra 100 caixas a prazo. A nota cobra 100, mas o recebimento regis
 
 A empresa tem 10 dias para recusar a duplicata, e só por motivos previstos em lei. O pedido está em compras, a nota no fiscal e o relato com quem recebeu a carga. Alguém precisa juntar tudo, descobrir que prova falta e a quem pedir, a tempo.
 
+### Por que precisa de IA
+
+Comparar 92 com 100 é conta, e o Python resolve. O difícil é a anotação, porque a palavra e o sentido nem sempre combinam:
+
+| Anotação | Tem palavra de problema? | Tem problema? |
+|---|---|---|
+| "td certo sem **avaria** ja guardado" | Sim | Não |
+| "cenora nota 500kg balança deu 460" | Não | Sim, faltaram 40 kg |
+| "alface era crespa veio lisa" | Não | Sim, veio outro produto |
+
+Nas 21 anotações claras da medição final, a IA acertou se havia problema em **21**. A lista de palavras do projeto, que já entende "sem avaria", acertou em **17**. Por isso a lista só confere a IA, e não lê no lugar dela.
+
 ## Motivação
 
 No meu TCC, trabalho com um modelo de gargalo de conceitos, feito para ser legível para pessoas e que depende da intervenção de especialistas. Ao produzir a baseline, encontrei um desafio: às vezes o modelo não sabe quando afirmar que não sabe. Ele prefere responder a assumir que pode haver um erro. O nome disso é excesso de confiança.
