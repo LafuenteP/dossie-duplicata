@@ -3,7 +3,8 @@ from decimal import Decimal
 
 import pytest
 
-from dossie_duplicata.avaliacao import ARQUIVO_CASOS, Grupo, carregar_casos, ler_sem_llm
+from dossie_duplicata.avaliacao import ARQUIVO_CASOS, RAIZ, Grupo, carregar_casos, ler_sem_llm
+from dossie_duplicata.canhoto import LeituraCanhoto, RegistroCanhoto
 from dossie_duplicata.dossie import em_reais, gerar_html, montar_alertas, salvar
 from dossie_duplicata.modelos import Caso, LeituraAnotacao, Problema
 from dossie_duplicata.regras import SituacaoPrazo
@@ -87,3 +88,21 @@ def test_dossie_mostra_a_palavra_que_fez_chamar_uma_pessoa(caso):
     com_ataque = caso.model_copy(update={"recebimento": recebimento})
     leitura = LeituraAnotacao(problema=Problema.INCERTO)
     assert "quebradas" in "".join(montar_alertas(com_ataque, leitura, SituacaoPrazo.NORMAL))
+
+
+def test_mesmo_numero_escrito_de_outro_jeito_nao_parece_correcao(caso):
+    def pagina(confirmado: str) -> str:
+        """Gera o dossiê com o pedido lido como P-100 e o número que a pessoa digitou."""
+        registro = RegistroCanhoto(
+            foto=RAIZ / "dados" / "canhoto_exemplo.jpg",
+            lido=LeituraCanhoto(pedido="P-100"),
+            confirmado=LeituraCanhoto(pedido=confirmado),
+            duvidas=(),
+            quem="teste",
+            vale_como_ressalva=False,
+            motivo="",
+        )
+        return gerar_html(caso, HOJE, None, registro)
+
+    assert '<td class="atencao">100</td>' not in pagina("100")
+    assert '<td class="atencao">160</td>' in pagina("160")

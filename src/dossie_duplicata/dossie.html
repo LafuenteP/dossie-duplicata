@@ -29,8 +29,13 @@
   footer { font-size: 12px; }
   .rolagem { overflow-x: auto; }
   @media print {
-    body { margin: 0; background: #fff; }
+    body { margin: 0; background: #fff; font-size: 12px; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    /* A foto cabe na primeira folha, e nenhum título fica sozinho no fim da página. */
+    img { max-height: 300px; }
+    th, td { padding: 5px 8px; }
+    h2 { break-after: avoid; }
+    tr { break-inside: avoid; }
   }
 </style>
 </head>
@@ -96,7 +101,7 @@
     {% set lido = canhoto.lido[campo] %}{% set certo = canhoto.confirmado[campo] %}
     <tr>
       <td>{{ nome }}</td><td>{{ "não deu para ler" if lido is none else lido }}</td>
-      <td{% if lido != certo %} class="atencao"{% endif %}>{{ "–" if certo is none else certo }}</td>
+      <td{% if lido|so_algarismos != certo|so_algarismos %} class="atencao"{% endif %}>{{ "–" if certo is none else certo }}</td>
     </tr>
     {% endfor %}
     <tr>

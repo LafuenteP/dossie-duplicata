@@ -14,7 +14,7 @@ from jinja2 import Environment, PackageLoader
 from dossie_duplicata.agente import MODELO, VERSAO_PROMPT, ler_anotacao, perguntar_ao_gemini
 from dossie_duplicata.canhoto import VERSAO_PROMPT_CANHOTO, RegistroCanhoto
 from dossie_duplicata.imagem import reduzir
-from dossie_duplicata.inspetor import MODELO_INSPETOR, VERSAO_PROMPT_INSPETOR
+from dossie_duplicata.inspetor import MODELO_INSPETOR, VERSAO_PROMPT_INSPETOR, so_algarismos
 from dossie_duplicata.modelos import (
     Caso,
     LeituraAnotacao,
@@ -289,6 +289,7 @@ def gerar_html(
 
     # autoescape: o texto da anotação aparece como texto, mesmo que contenha código HTML.
     ambiente = Environment(loader=PackageLoader("dossie_duplicata", "."), autoescape=True)
+    ambiente.filters["so_algarismos"] = so_algarismos
     return ambiente.get_template("dossie.html").render(
         caso=caso,
         hoje=em_data(hoje),
