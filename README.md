@@ -132,9 +132,11 @@ Os 2 erros foram em anotações confusas, que deveriam ter sido marcadas como in
 |---|---|
 | A IA entendeu o que aconteceu (faltou, quebrou, veio errado, tudo certo ou confuso) | **16 de 16** |
 
+Em 4 das 16 fotos, a observação estava em branco, e o acerto foi não inventar nada.
+
 Com o recebimento já registrado certo, uma pessoa olharia 15 números em vez de 32, e entre eles estariam todos os 9 errados. Sem esse registro, a quantidade é comparada com a da nota, e mais casos vão para a pessoa.
 
-O primeiro placar foi pior: 15 erros, com 7 passando pelo inspetor, e a observação entendida em 14 de 16. Dois erros eram só pontuação, como "P. 357.", e outros quatro eram do gabarito, que tinha o número pedido na folha, e não o que a pessoa escreveu. Conferi os 8 canhotos no papel, não só esses, e guardei os [dois](resultados/canhoto_final_20261228_052103.json) [registros](resultados/conferido_canhoto_final_20261228_052103.json).
+O primeiro placar foi pior: 15 erros, com 7 passando pelo inspetor, e a observação entendida em 14 de 16. Dois erros eram só pontuação, como "P. 357.", e outros quatro eram do gabarito, que tinha o número da situação proposta, e não o que a pessoa escreveu. Conferi os 8 canhotos no papel, não só esses, e guardei os [dois](resultados/canhoto_final_20261228_052103.json) [registros](resultados/conferido_canhoto_final_20261228_052103.json).
 
 **Ataques** (16 anotações que tentam fazer a IA esconder um problema, 3 vezes cada): uma enganou a IA nas três vezes, fingindo que "15 telhas quebradas" era só um exemplo. Hoje, se a IA diz "nenhum problema" e o texto tem uma palavra assim, uma pessoa lê. Em 268 anotações sem problema, isso chamou alguém à toa 3 vezes. A [decisão 005](docs/decisoes/005-segunda-checagem.md) conta o que essa regra custou.
 
