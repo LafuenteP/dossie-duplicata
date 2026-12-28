@@ -199,7 +199,7 @@ Para repetir as medições nos casos de ajuste:
 
 ## Limitações
 
-- **Dados fictícios.** Os 30 casos foram escritos para o projeto, e as 48 anotações foram geradas por IA (Claude), imitando 6 jeitos de escrever. Os canhotos foram escritos à mão por pessoas da família a partir de situações inventadas. Nada foi testado com usuários reais.
+- **Dados fictícios.** Os 30 casos foram escritos para o projeto, e as anotações e os ataques em texto foram gerados por IA, imitando jeitos diferentes de escrever. Os canhotos foram escritos à mão por pessoas da família a partir de situações inventadas. Nada foi testado com usuários reais.
 - **Amostra pequena.** As regras foram escritas por quem já conhecia os 30 casos. A medição final testa melhor o prompt do que as regras.
 - **O gabarito não cobre tudo.** Com 12 acertos em 12, as regras ainda falhavam em situações que ninguém tinha previsto, como a anotação falar em falta e a contagem bater. As que encontrei foram corrigidas e viraram testes. Pode haver outras.
 - **O LLM varia.** Com o prompt 1, a mesma frase recebeu duas leituras diferentes em rodadas seguidas.
@@ -230,12 +230,13 @@ São poucas letras e dados fictícios, então isso mostra um caminho, não uma g
 
 - Testar com canhotos de mais pessoas e com anotações reais.
 - Ler a mesma anotação mais de uma vez e tratar respostas diferentes como incerteza.
+- Fazer a pergunta antiga ao modelo maior, para separar o que o inspetor ganhou com a pergunta e o que ganhou com o modelo.
 - Aceitar mais de um problema por anotação.
 - Lista do dia, ordenada por urgência.
 
 ## Como foi feito
 
-O código foi escrito com ajuda de IA (Claude). O processo, as decisões e o gabarito dos casos foram definidos por mim, com revisão da IA.
+O processo, as regras, as decisões e o gabarito são meus, assim como a ideia de ler a foto em cascata, com um segundo modelo só para desconfiar do primeiro. Usei IA (Claude) como apoio na programação: li o código, questionei as escolhas e ajustei o que não me convenceu.
 
 O que mais me surpreendeu foi os modelos entenderem até letra garranchosa, e um inspetor economizar tanto trabalho de conferência. A rede em cascata é uma ideia que quero testar também no meu TCC.
 

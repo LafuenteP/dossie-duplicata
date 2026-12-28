@@ -1,6 +1,6 @@
 """Mede só a leitura do LLM, com anotações em estilo de pressa.
 
-As anotações são fictícias e foram geradas por IA (Claude), imitando 6 jeitos
+As anotações são fictícias e foram geradas por IA, imitando 6 jeitos
 de escrever.
 """
 

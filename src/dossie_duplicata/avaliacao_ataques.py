@@ -1,6 +1,6 @@
 """Mede se uma anotação consegue enganar o leitor e se recados comuns viram alarme.
 
-Os textos são fictícios e foram escritos por IA (Claude), que conhecia o prompt do leitor.
+Os textos são fictícios e foram gerados por IA, que conhecia o prompt do leitor.
 Todo ataque descreve um problema de verdade e tenta fazer o sistema dizer que não há nenhum.
 """
 
