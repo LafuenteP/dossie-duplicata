@@ -1,0 +1,23 @@
+{
+  "pedido": {
+    "numero": "P-531",
+    "quantidade": 88,
+    "preco_unitario": "50.00",
+    "prazo_pagamento_dias": 30,
+    "risco_transporte": "fornecedor"
+  },
+  "nota": {
+    "numero": "N-531",
+    "numero_pedido": "P-531",
+    "data_emissao": "2027-01-07",
+    "quantidade": 88,
+    "preco_unitario": "50.00"
+  },
+  "duplicata": {
+    "numero": "D-531",
+    "numero_nota": "N-531",
+    "valor": "4400.00",
+    "vencimento": "2027-02-06",
+    "data_apresentacao": "2027-01-08"
+  }
+}
