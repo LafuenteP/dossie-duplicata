@@ -94,7 +94,7 @@ O processo completo, com exceções e responsáveis, está no [mapa do processo]
 - **Gemini API** (`google-genai`): um modelo leve lê a anotação e a foto, e um maior inspeciona
 - **Pydantic:** formato fechado para os documentos e para as respostas da IA
 - **Jinja2:** gera o dossiê em HTML
-- **Pillow:** reduz e trata as fotos
+- **Pillow:** reduz a foto para caber no dossiê. A IA recebe a original
 - **pytest e Ruff:** testes, sem internet, e padrão do código
 
 ## Resultados
