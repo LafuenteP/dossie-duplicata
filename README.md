@@ -217,6 +217,15 @@ Para repetir as medições nos casos de ajuste:
 - **Privacidade.** O nível gratuito da API usa o conteúdo enviado para melhorar os produtos do provedor. Não serve para dados reais.
 - Só trata venda de mercadorias. A lista de provas é uma simplificação e não é orientação jurídica.
 
+## Conclusões
+
+- **Pedir para a IA dizer "não sei" não bastou.** O leitor podia deixar o campo vazio em caso de dúvida. Ele errou 9 dos 32 números e não deixou nenhum vazio.
+- **Mudar a pergunta funcionou melhor.** Um segundo modelo, perguntado sobre quais números aquilo *poderia* ser, desconfiou de 8 dos 9 erros.
+- **Dá para usar uma IA que erra se o erro for afunilado.** O projeto inteiro conduz a dúvida para o lado seguro: na incerteza, ele busca provas em vez de aceitar ou recusar. Cada etapa diminui a chance de um erro passar, e o que ainda passar deixa registro do que a IA leu e de quem conferiu.
+- **Todo alerta tem um preço.** Procurar palavras de problema chamaria alguém à toa em 16% das anotações sem problema. Olhar a negação baixou para 1,4%.
+
+São poucas letras e dados fictícios, então isso mostra um caminho, não uma garantia.
+
 ## Próximos passos
 
 - Testar com canhotos de mais pessoas e com anotações reais.
