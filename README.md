@@ -220,7 +220,7 @@ Para repetir as medições nos casos de ajuste:
 ## Conclusões
 
 - **Pedir para a IA dizer "não sei" não bastou.** O leitor podia deixar o campo vazio em caso de dúvida. Ele errou 9 dos 32 números e não deixou nenhum vazio.
-- **Mudar a pergunta funcionou melhor.** Um segundo modelo, perguntado sobre quais números aquilo *poderia* ser, desconfiou de 8 dos 9 erros.
+- **Mudar a pergunta e o modelo funcionou melhor.** Um segundo modelo, maior, perguntado sobre quais números aquilo *poderia* ser, desconfiou de 8 dos 9 erros. As duas mudanças vieram juntas: no ajuste, a mesma pergunta feita ao modelo leve pegou 2 de 4 erros, e o maior pegou os 4.
 - **Dá para usar uma IA que erra se o erro for afunilado.** O projeto inteiro conduz a dúvida para o lado seguro: na incerteza, ele busca provas em vez de aceitar ou recusar. Simulei a IA fora do ar nos 30 casos: 26 sugestões continuaram certas, 4 viraram uma revisão a mais e nenhuma virou erro grave. Cada etapa diminui a chance de um erro passar, e o que ainda passar deixa registro do que a IA leu e de quem conferiu.
 - **Todo alerta tem um preço.** Procurar palavras de problema chamaria alguém à toa em 16% das anotações sem problema. Olhar a negação baixou para 1,4%.
 
