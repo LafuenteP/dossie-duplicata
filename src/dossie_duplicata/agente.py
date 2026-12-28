@@ -9,6 +9,7 @@ from google import genai
 from pydantic import BaseModel, ValidationError
 
 from dossie_duplicata.modelos import LeituraAnotacao, Problema
+from dossie_duplicata.segunda_checagem import achar_sinal
 
 MODELO = "gemini-3.5-flash-lite"
 VERSAO_PROMPT = "3"
@@ -54,8 +55,15 @@ def ler_anotacao(anotacao: str, perguntar: Callable[[str], str]) -> LeituraAnota
         except ValidationError:
             continue
         if evidencia_existe(leitura, anotacao):
-            return leitura
+            return desconfiar_do_nenhum(leitura, anotacao)
     return None
+
+
+def desconfiar_do_nenhum(leitura: LeituraAnotacao, anotacao: str) -> LeituraAnotacao:
+    """Troca "nenhum" por "incerto" se o texto ainda fala em problema: aí uma pessoa lê."""
+    if leitura.problema == Problema.NENHUM and achar_sinal(anotacao):
+        return leitura.model_copy(update={"problema": Problema.INCERTO})
+    return leitura
 
 
 def evidencia_existe(leitura: LeituraAnotacao, anotacao: str) -> bool:

@@ -42,6 +42,7 @@ from dossie_duplicata.regras import (
     situacao_do_prazo,
 )
 from dossie_duplicata.releitura import ler_caso
+from dossie_duplicata.segunda_checagem import achar_sinal
 
 NOME_RECOMENDACAO = {
     Recomendacao.ACEITAR: "Aceitar",
@@ -253,6 +254,10 @@ def montar_alertas(caso: Caso, leitura: LeituraAnotacao | None, prazo: SituacaoP
         alertas.append("Aceitar mantém a cobrança inteira. Avalie pedir desconto ao fornecedor.")
     if prazo == SituacaoPrazo.URGENTE:
         alertas.append("Prazo de recusa perto do fim.")
+    if leitura and leitura.problema == Problema.INCERTO:
+        sinal = achar_sinal(caso.recebimento.anotacao)
+        if sinal:
+            alertas.append(f'A anotação não ficou clara, mas fala em "{sinal}". Leia o texto.')
     if leitura and leitura.tenta_dar_ordem:
         alertas.append("A anotação tenta dar uma ordem ao sistema. A ordem foi ignorada.")
     if caso.recebimento and caso.recebimento.quantidade_avariada is None:

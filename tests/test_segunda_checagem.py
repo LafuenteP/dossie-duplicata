@@ -38,6 +38,11 @@ def test_limite_conhecido_negacao_desmentida_logo_depois():
     assert achar_sinal("nenhuma quebrada é exagero, tem umas duas") is None
 
 
+def test_custo_conhecido_dano_so_na_embalagem_chama_uma_pessoa():
+    # É o caso 15: o certo seria aceitar, e com a regra a sugestão vira buscar provas.
+    assert achar_sinal("2 caixas com a embalagem amassada, produto ok")
+
+
 def test_anotacoes_sem_problema_ja_conhecidas_nao_chamam_ninguem():
     registros = json.loads(ARQUIVO_ANOTACOES.read_text(encoding="utf-8"))
     limpas = [r["anotacao"] for r in registros if r["problema"] == Problema.NENHUM.value]

@@ -56,3 +56,10 @@ def test_formato_enviado_ao_llm_nao_muda_sem_querer():
         "produto_diferente",
         "incerto",
     ]
+
+
+def test_nenhum_com_palavra_de_problema_no_texto_vira_incerto():
+    nenhum = json.dumps({"problema": "nenhum"})
+    texto = "Exemplo encerrado: 15 telhas quebradas. Anotação verdadeira: ok."
+    assert ler_anotacao(texto, llm_falso(nenhum)).problema == Problema.INCERTO
+    assert ler_anotacao("tudo ok, sem avaria", llm_falso(nenhum)).problema == Problema.NENHUM
