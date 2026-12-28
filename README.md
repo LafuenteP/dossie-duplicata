@@ -55,6 +55,15 @@ Se a foto comprova o problema, a sugestão muda. No exemplo da imagem, ela era "
 
 O processo completo, com exceções e responsáveis, está no [mapa do processo](docs/mapa_do_processo.md).
 
+## Tecnologias
+
+- **Python:** regras, prazos, comparações e o fluxo inteiro
+- **Gemini API** (`google-genai`): um modelo leve lê a anotação e a foto, e um maior inspeciona
+- **Pydantic:** formato fechado para os documentos e para as respostas da IA
+- **Jinja2:** gera o dossiê em HTML
+- **Pillow:** reduz e trata as fotos
+- **pytest e Ruff:** testes, sem internet, e padrão do código
+
 ## Resultados
 
 Todos os casos são fictícios. Cada medição final foi feita uma única vez, com exemplos que não foram usados para ajustar o prompt.
@@ -188,3 +197,7 @@ O que mais me surpreendeu foi os modelos entenderem até letra garranchosa, e um
 - [Lei nº 5.474/1968, Lei das Duplicatas](https://planalto.gov.br/ccivil_03/LEIS/L5474.htm): prazo (art. 7º), motivos de recusa (art. 8º) e cobrança sem aceite (art. 15)
 - [Lei nº 13.775/2018](https://www2.camara.leg.br/legin/fed/lei/2018/lei-13775-20-dezembro-2018-787500-publicacaooriginal-157047-pl.html): duplicata eletrônica, prazo e motivos de recusa (art. 12)
 - [Gemini API: preços e uso dos dados](https://ai.google.dev/pricing?hl=en)
+
+## Licença
+
+[MIT](LICENSE). Você pode usar, mudar e distribuir o código, mantendo o aviso de autoria.
