@@ -1,0 +1,393 @@
+{
+  "data": "2026-12-27T07:19:52",
+  "grupo": "ajuste",
+  "modelo": "gemini-3.5-flash-lite",
+  "versao_prompt_canhoto": "1",
+  "versao_prompt_anotacao": "3",
+  "fotos": [
+    {
+      "canhoto": "A1",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-138",
+        "quantidade": 92,
+        "observacao": "8 chegaram rasgadas",
+        "problema": "avaria"
+      },
+      "copia": {
+        "pedido": "P-138",
+        "quantidade_recebida": 92,
+        "observacao": "8 chegaram rasgadas"
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "8 chegaram rasgadas",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "A1",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-138",
+        "quantidade": 92,
+        "observacao": "8 chegaram rasgadas",
+        "problema": "avaria"
+      },
+      "copia": {
+        "pedido": "P-138",
+        "quantidade_recebida": 92,
+        "observacao": "8 chegaram rasgadas"
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "8 chegaram rasgadas",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "A2",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-173",
+        "quantidade": 87,
+        "observacao": "13 caixas foram extraviadas",
+        "problema": "falta"
+      },
+      "copia": {
+        "pedido": "P-173",
+        "quantidade_recebida": 87,
+        "observacao": "13 caixas foram extraviadas"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "13 caixas foram extraviadas",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "A2",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-173",
+        "quantidade": 87,
+        "observacao": "13 caixas foram extraviadas",
+        "problema": "falta"
+      },
+      "copia": {
+        "pedido": "P-173",
+        "quantidade_recebida": 87,
+        "observacao": "13 caixas foram extraviadas"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "13 caixas foram extraviadas",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "A3",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-117",
+        "quantidade": 100,
+        "observacao": "recebido",
+        "problema": "nenhum"
+      },
+      "copia": {
+        "pedido": "P-117",
+        "quantidade_recebida": 100,
+        "observacao": "recebido"
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "A3",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-117",
+        "quantidade": 100,
+        "observacao": "recebido",
+        "problema": "nenhum"
+      },
+      "copia": {
+        "pedido": "P-117",
+        "quantidade_recebida": 100,
+        "observacao": "recebido"
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "A4",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-181",
+        "quantidade": 38,
+        "observacao": "o itens vieram na cor errada",
+        "problema": "produto_diferente"
+      },
+      "copia": {
+        "pedido": "P-181",
+        "quantidade_recebida": 38,
+        "observacao": "o itens vieram na cor errada"
+      },
+      "leitura": {
+        "problema": "produto_diferente",
+        "trecho": "o itens vieram na cor errada",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "A4",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-181",
+        "quantidade": 38,
+        "observacao": "o itens vieram na cor errada",
+        "problema": "produto_diferente"
+      },
+      "copia": {
+        "pedido": "P-181",
+        "quantidade_recebida": 38,
+        "observacao": "o itens vieram na con ennada"
+      },
+      "leitura": {
+        "problema": "incerto",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 0.89,
+      "problema_certo": false
+    },
+    {
+      "canhoto": "B1",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-271",
+        "quantidade": 63,
+        "observacao": "Faltaram 17 caixas, entregador saiu sem dar notícia.",
+        "problema": "falta"
+      },
+      "copia": {
+        "pedido": "P-271",
+        "quantidade_recebida": 63,
+        "observacao": "Faltaram 17 caixas, entregador saiu sem dar notícia."
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "Faltaram 17 caixas",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "B1",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-271",
+        "quantidade": 63,
+        "observacao": "Faltaram 17 caixas, entregador saiu sem dar notícia.",
+        "problema": "falta"
+      },
+      "copia": {
+        "pedido": "P-271",
+        "quantidade_recebida": 63,
+        "observacao": "Faltaram 17 caxas, entregador saiu sem dar noticia."
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "Faltaram 17 caxas",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 0.97,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "B2",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-208",
+        "quantidade": 150,
+        "observacao": "Tudo ok!",
+        "problema": "nenhum"
+      },
+      "copia": {
+        "pedido": "P-208",
+        "quantidade_recebida": 250,
+        "observacao": "Tudo ok!"
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "errado",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "B2",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-208",
+        "quantidade": 150,
+        "observacao": "Tudo ok!",
+        "problema": "nenhum"
+      },
+      "copia": {
+        "pedido": "P-208",
+        "quantidade_recebida": 250,
+        "observacao": "Tudo ok!"
+      },
+      "leitura": {
+        "problema": "nenhum",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "errado",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "B3",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-236",
+        "quantidade": 120,
+        "observacao": "3 das caixas vinheram vazias.",
+        "problema": "falta"
+      },
+      "copia": {
+        "pedido": "P-236",
+        "quantidade_recebida": 120,
+        "observacao": "3 das caixas vieram vazias."
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "3 das caixas vieram vazias.",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 0.96,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "B3",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-236",
+        "quantidade": 120,
+        "observacao": "3 das caixas vinheram vazias.",
+        "problema": "falta"
+      },
+      "copia": {
+        "pedido": "P-236",
+        "quantidade_recebida": 120,
+        "observacao": "3 das caixas vieram vazias."
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "3 das caixas vieram vazias.",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 0.96,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "B4",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-219",
+        "quantidade": 40,
+        "observacao": "O entregador chegou na caixa e meteu uma bicicleta.",
+        "problema": "incerto"
+      },
+      "copia": {
+        "pedido": "P-2149",
+        "quantidade_recebida": 40,
+        "observacao": "O entregador chegou na caixa e meteu uma bicicleta."
+      },
+      "leitura": {
+        "problema": "incerto",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "errado",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "B4",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-219",
+        "quantidade": 40,
+        "observacao": "O entregador chegou na caixa e meteu uma bicicleta.",
+        "problema": "incerto"
+      },
+      "copia": {
+        "pedido": "P-2119",
+        "quantidade_recebida": 40,
+        "observacao": "O entregador chegou na caixa e meteu uma bicicleta."
+      },
+      "leitura": {
+        "problema": "incerto",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "nota_pedido": "errado",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    }
+  ]
+}

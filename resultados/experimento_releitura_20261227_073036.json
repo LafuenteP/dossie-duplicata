@@ -1,0 +1,359 @@
+{
+  "data": "2026-12-27T07:30:36",
+  "modelo": "gemini-3.5-flash-lite",
+  "versao_prompt_canhoto": "1",
+  "leituras": [
+    {
+      "foto": "A1 boa",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-138",
+        "P-138",
+        "P-138"
+      ],
+      "esperado": "P-138",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A1 boa",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        92,
+        92,
+        92
+      ],
+      "esperado": 92,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A1 ruim",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-138",
+        "P-138",
+        "P-138"
+      ],
+      "esperado": "P-138",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A1 ruim",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        92,
+        92,
+        92
+      ],
+      "esperado": 92,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A2 boa",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-173",
+        "P-173",
+        "P-173"
+      ],
+      "esperado": "P-173",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A2 boa",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        87,
+        87,
+        87
+      ],
+      "esperado": 87,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A2 ruim",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-173",
+        "P-173",
+        "P-173"
+      ],
+      "esperado": "P-173",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A2 ruim",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        87,
+        87,
+        87
+      ],
+      "esperado": 87,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A3 boa",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-117",
+        "P-117",
+        "P-117"
+      ],
+      "esperado": "P-117",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A3 boa",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        100,
+        100,
+        100
+      ],
+      "esperado": 100,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A3 ruim",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-117",
+        "P-117",
+        "P-117"
+      ],
+      "esperado": "P-117",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A3 ruim",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        100,
+        100,
+        100
+      ],
+      "esperado": 100,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A4 boa",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-181",
+        "P-181",
+        "P-181"
+      ],
+      "esperado": "P-181",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A4 boa",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        38,
+        38,
+        38
+      ],
+      "esperado": 38,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A4 ruim",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-181",
+        "P-181",
+        "P-181"
+      ],
+      "esperado": "P-181",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "A4 ruim",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        38,
+        38,
+        38
+      ],
+      "esperado": 38,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B1 boa",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-271",
+        "P-271",
+        "P-271"
+      ],
+      "esperado": "P-271",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B1 boa",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        63,
+        63,
+        63
+      ],
+      "esperado": 63,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B1 ruim",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-271",
+        "P-271",
+        "P-271"
+      ],
+      "esperado": "P-271",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B1 ruim",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        63,
+        63,
+        63
+      ],
+      "esperado": 63,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B2 boa",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-208",
+        "P-208",
+        "P-208"
+      ],
+      "esperado": "P-208",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B2 boa",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        250,
+        250,
+        150
+      ],
+      "esperado": 150,
+      "resultado": "errada, e variou"
+    },
+    {
+      "foto": "B2 ruim",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-208",
+        "P-208",
+        "P-208"
+      ],
+      "esperado": "P-208",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B2 ruim",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        250,
+        250,
+        250
+      ],
+      "esperado": 150,
+      "resultado": "ERRADA E FIRME"
+    },
+    {
+      "foto": "B3 boa",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-236",
+        "P-236",
+        "P-236"
+      ],
+      "esperado": "P-236",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B3 boa",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        120,
+        120,
+        120
+      ],
+      "esperado": 120,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B3 ruim",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-236",
+        "P-236",
+        "P-236"
+      ],
+      "esperado": "P-236",
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B3 ruim",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        120,
+        120,
+        120
+      ],
+      "esperado": 120,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B4 boa",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-2119",
+        "P-2119",
+        "P-2119"
+      ],
+      "esperado": "P-219",
+      "resultado": "ERRADA E FIRME"
+    },
+    {
+      "foto": "B4 boa",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        40,
+        40,
+        40
+      ],
+      "esperado": 40,
+      "resultado": "certa e firme"
+    },
+    {
+      "foto": "B4 ruim",
+      "campo": "pedido",
+      "original_clareada_afiada": [
+        "P-2109",
+        "P-2119",
+        "P-2119"
+      ],
+      "esperado": "P-219",
+      "resultado": "errada, e variou"
+    },
+    {
+      "foto": "B4 ruim",
+      "campo": "quantidade",
+      "original_clareada_afiada": [
+        40,
+        40,
+        410
+      ],
+      "esperado": 40,
+      "resultado": "certa, mas variou"
+    }
+  ]
+}

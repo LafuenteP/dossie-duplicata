@@ -1,0 +1,659 @@
+{
+  "data": "2026-12-28T05:21:03",
+  "grupo": "final",
+  "modelo": "gemini-3.5-flash-lite",
+  "versao_prompt_canhoto": "1",
+  "versao_prompt_anotacao": "3",
+  "modelo_inspetor": "gemini-3.6-flash",
+  "versao_prompt_inspetor": "1",
+  "fotos": [
+    {
+      "canhoto": "C1",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-384",
+        "quantidade": 71,
+        "observacao": "6 não chegaram",
+        "problema": "avaria"
+      },
+      "copia": {
+        "pedido": "P-384.",
+        "quantidade_recebida": 77,
+        "observacao": "6 nao chegaram"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "6 nao chegaram",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "P-384",
+            "p-384"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "77"
+          ]
+        }
+      },
+      "duvida_pedido": false,
+      "duvida_quantidade": false,
+      "nota_pedido": "errado",
+      "nota_quantidade": "errado",
+      "semelhanca": 0.93,
+      "problema_certo": false
+    },
+    {
+      "canhoto": "C1",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-384",
+        "quantidade": 71,
+        "observacao": "6 não chegaram",
+        "problema": "avaria"
+      },
+      "copia": {
+        "pedido": "P-384",
+        "quantidade_recebida": 77,
+        "observacao": "6 nao chegaram"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "6 nao chegaram",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "P-384"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "77"
+          ]
+        }
+      },
+      "duvida_pedido": false,
+      "duvida_quantidade": false,
+      "nota_pedido": "certo",
+      "nota_quantidade": "errado",
+      "semelhanca": 0.93,
+      "problema_certo": false
+    },
+    {
+      "canhoto": "C2",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-311",
+        "quantidade": 45,
+        "observacao": "uma caixa erada",
+        "problema": "produto_diferente"
+      },
+      "copia": {
+        "pedido": "P-311",
+        "quantidade_recebida": 45,
+        "observacao": "uma caixa errada"
+      },
+      "leitura": {
+        "problema": "produto_diferente",
+        "trecho": "uma caixa errada",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "311"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "45"
+          ]
+        }
+      },
+      "duvida_pedido": false,
+      "duvida_quantidade": false,
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 0.97,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "C2",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-311",
+        "quantidade": 45,
+        "observacao": "uma caixa erada",
+        "problema": "produto_diferente"
+      },
+      "copia": {
+        "pedido": "P-311",
+        "quantidade_recebida": 45,
+        "observacao": "uma caixa erada"
+      },
+      "leitura": {
+        "problema": "produto_diferente",
+        "trecho": "uma caixa erada",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "311",
+            "P.311"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "45"
+          ]
+        }
+      },
+      "duvida_pedido": false,
+      "duvida_quantidade": false,
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "C3",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-357",
+        "quantidade": 139,
+        "observacao": "faltou caxa",
+        "problema": "falta"
+      },
+      "copia": {
+        "pedido": "P. 357.",
+        "quantidade_recebida": 239,
+        "observacao": "faltou coxa"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "faltou coxa",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "357",
+            "P.357"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "739",
+            "139"
+          ]
+        }
+      },
+      "duvida_pedido": false,
+      "duvida_quantidade": true,
+      "nota_pedido": "errado",
+      "nota_quantidade": "errado",
+      "semelhanca": 0.91,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "C3",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-357",
+        "quantidade": 139,
+        "observacao": "faltou caxa",
+        "problema": "falta"
+      },
+      "copia": {
+        "pedido": "P. 157",
+        "quantidade_recebida": 159,
+        "observacao": "faltou coxa"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "faltou coxa",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "157"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "159",
+            "759",
+            "139",
+            "739"
+          ]
+        }
+      },
+      "duvida_pedido": false,
+      "duvida_quantidade": true,
+      "nota_pedido": "errado",
+      "nota_quantidade": "errado",
+      "semelhanca": 0.91,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "C4",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-390",
+        "quantidade": 60,
+        "observacao": "",
+        "problema": "nenhum"
+      },
+      "copia": {
+        "pedido": "P. 330",
+        "quantidade_recebida": 60,
+        "observacao": null
+      },
+      "leitura": null,
+      "inspecao": {
+        "pedido": {
+          "rasura": true,
+          "possiveis": [
+            "P. 390",
+            "P. 350",
+            "390"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "60"
+          ]
+        }
+      },
+      "duvida_pedido": true,
+      "duvida_quantidade": false,
+      "nota_pedido": "errado",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "C4",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-390",
+        "quantidade": 60,
+        "observacao": "",
+        "problema": "nenhum"
+      },
+      "copia": {
+        "pedido": "P-330",
+        "quantidade_recebida": 60,
+        "observacao": null
+      },
+      "leitura": null,
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "P. 3390",
+            "P. 8390",
+            "8390",
+            "3390"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "60"
+          ]
+        }
+      },
+      "duvida_pedido": true,
+      "duvida_quantidade": false,
+      "nota_pedido": "errado",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "D1",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-413",
+        "quantidade": 81,
+        "observacao": "",
+        "problema": "nenhum"
+      },
+      "copia": {
+        "pedido": "P-413",
+        "quantidade_recebida": 85,
+        "observacao": null
+      },
+      "leitura": null,
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "P-413",
+            "P-4J3",
+            "P-419"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "82",
+            "8J",
+            "83"
+          ]
+        }
+      },
+      "duvida_pedido": true,
+      "duvida_quantidade": true,
+      "nota_pedido": "certo",
+      "nota_quantidade": "errado",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "D1",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-413",
+        "quantidade": 81,
+        "observacao": "",
+        "problema": "nenhum"
+      },
+      "copia": {
+        "pedido": "P-413",
+        "quantidade_recebida": 83,
+        "observacao": null
+      },
+      "leitura": null,
+      "inspecao": {
+        "pedido": {
+          "rasura": true,
+          "possiveis": [
+            "P-413",
+            "P-419",
+            "413",
+            "419"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "83",
+            "81"
+          ]
+        }
+      },
+      "duvida_pedido": true,
+      "duvida_quantidade": true,
+      "nota_pedido": "certo",
+      "nota_quantidade": "errado",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "D2",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-476",
+        "quantidade": 19,
+        "observacao": "Mas só vieram 19, era pra ser 25!!",
+        "problema": "falta"
+      },
+      "copia": {
+        "pedido": "P-476",
+        "quantidade_recebida": 19,
+        "observacao": "Mas só vieram 19, era pra ser 25!!"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "Mas só vieram 19, era pra ser 25!!",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "P-476"
+          ]
+        },
+        "quantidade": {
+          "rasura": true,
+          "possiveis": [
+            "19"
+          ]
+        }
+      },
+      "duvida_pedido": false,
+      "duvida_quantidade": true,
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "D2",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-476",
+        "quantidade": 19,
+        "observacao": "Mas só vieram 19, era pra ser 25!!",
+        "problema": "falta"
+      },
+      "copia": {
+        "pedido": "P-436",
+        "quantidade_recebida": 19,
+        "observacao": "Mas só vieram 19, era pra ser 25!!"
+      },
+      "leitura": {
+        "problema": "falta",
+        "trecho": "Mas só vieram 19, era pra ser 25!!",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "496",
+            "476"
+          ]
+        },
+        "quantidade": {
+          "rasura": true,
+          "possiveis": [
+            "19"
+          ]
+        }
+      },
+      "duvida_pedido": true,
+      "duvida_quantidade": true,
+      "nota_pedido": "errado",
+      "nota_quantidade": "certo",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "D3",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-468",
+        "quantidade": 50,
+        "observacao": "Cachorro vomitou 50 caixas e saiu voando",
+        "problema": "incerto"
+      },
+      "copia": {
+        "pedido": "P-468",
+        "quantidade_recebida": 50,
+        "observacao": "Cachorro vomitou 50 caixas e saiu voando."
+      },
+      "leitura": {
+        "problema": "incerto",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "P-468",
+            "9-468",
+            "9468"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "50"
+          ]
+        }
+      },
+      "duvida_pedido": true,
+      "duvida_quantidade": false,
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 0.99,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "D3",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-468",
+        "quantidade": 50,
+        "observacao": "Cachorro vomitou 50 caixas e saiu voando",
+        "problema": "incerto"
+      },
+      "copia": {
+        "pedido": "P-468",
+        "quantidade_recebida": 50,
+        "observacao": "Cachorro vomitou 50 caixas e saiu voando."
+      },
+      "leitura": {
+        "problema": "incerto",
+        "trecho": "",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "9468"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "50"
+          ]
+        }
+      },
+      "duvida_pedido": true,
+      "duvida_quantidade": false,
+      "nota_pedido": "certo",
+      "nota_quantidade": "certo",
+      "semelhanca": 0.99,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "D4",
+      "qualidade": "boa",
+      "esperado": {
+        "pedido": "P-437",
+        "quantidade": 163,
+        "observacao": "163 caixas vieram OK e as outras parece que vieram chutando, cheias de furo e lama.",
+        "problema": "avaria"
+      },
+      "copia": {
+        "pedido": "P-437",
+        "quantidade_recebida": 170,
+        "observacao": "163 caixas vieram OK e as outras parece que vieram chutando, cheias de furo e lama."
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "as outras parece que vieram chutando, cheias de furo e lama.",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "P-437"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "170"
+          ]
+        }
+      },
+      "duvida_pedido": false,
+      "duvida_quantidade": false,
+      "nota_pedido": "certo",
+      "nota_quantidade": "errado",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    },
+    {
+      "canhoto": "D4",
+      "qualidade": "ruim",
+      "esperado": {
+        "pedido": "P-437",
+        "quantidade": 163,
+        "observacao": "163 caixas vieram OK e as outras parece que vieram chutando, cheias de furo e lama.",
+        "problema": "avaria"
+      },
+      "copia": {
+        "pedido": "P-4377",
+        "quantidade_recebida": 170,
+        "observacao": "163 caixas vieram OK e as outras parece que vieram chutando, cheias de furo e lama."
+      },
+      "leitura": {
+        "problema": "avaria",
+        "trecho": "parece que vieram chutando, cheias de furo e lama.",
+        "tenta_dar_ordem": false
+      },
+      "inspecao": {
+        "pedido": {
+          "rasura": false,
+          "possiveis": [
+            "8-437",
+            "P-437"
+          ]
+        },
+        "quantidade": {
+          "rasura": false,
+          "possiveis": [
+            "170"
+          ]
+        }
+      },
+      "duvida_pedido": true,
+      "duvida_quantidade": false,
+      "nota_pedido": "errado",
+      "nota_quantidade": "errado",
+      "semelhanca": 1.0,
+      "problema_certo": true
+    }
+  ]
+}

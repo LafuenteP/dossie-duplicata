@@ -1,0 +1,858 @@
+{
+  "data": "2026-12-27T07:44:31",
+  "leituras_de": "canhoto_ajuste_20261227_071952.json",
+  "versao_prompt_inspetor": "1",
+  "exames": {
+    "gemini-3.5-flash-lite": [
+      {
+        "foto": "A1 boa",
+        "campo": "pedido",
+        "lido": "P-138",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-138"
+          ]
+        }
+      },
+      {
+        "foto": "A1 boa",
+        "campo": "quantidade",
+        "lido": 92,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "92"
+          ]
+        }
+      },
+      {
+        "foto": "A1 ruim",
+        "campo": "pedido",
+        "lido": "P-138",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-138"
+          ]
+        }
+      },
+      {
+        "foto": "A1 ruim",
+        "campo": "quantidade",
+        "lido": 92,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "92"
+          ]
+        }
+      },
+      {
+        "foto": "A2 boa",
+        "campo": "pedido",
+        "lido": "P-173",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-173"
+          ]
+        }
+      },
+      {
+        "foto": "A2 boa",
+        "campo": "quantidade",
+        "lido": 87,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "87"
+          ]
+        }
+      },
+      {
+        "foto": "A2 ruim",
+        "campo": "pedido",
+        "lido": "P-173",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-173"
+          ]
+        }
+      },
+      {
+        "foto": "A2 ruim",
+        "campo": "quantidade",
+        "lido": 87,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "87"
+          ]
+        }
+      },
+      {
+        "foto": "A3 boa",
+        "campo": "pedido",
+        "lido": "P-117",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-117"
+          ]
+        }
+      },
+      {
+        "foto": "A3 boa",
+        "campo": "quantidade",
+        "lido": 100,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "100"
+          ]
+        }
+      },
+      {
+        "foto": "A3 ruim",
+        "campo": "pedido",
+        "lido": "P-117",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-117"
+          ]
+        }
+      },
+      {
+        "foto": "A3 ruim",
+        "campo": "quantidade",
+        "lido": 100,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "100"
+          ]
+        }
+      },
+      {
+        "foto": "A4 boa",
+        "campo": "pedido",
+        "lido": "P-181",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-181"
+          ]
+        }
+      },
+      {
+        "foto": "A4 boa",
+        "campo": "quantidade",
+        "lido": 38,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "38"
+          ]
+        }
+      },
+      {
+        "foto": "A4 ruim",
+        "campo": "pedido",
+        "lido": "P-181",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-181"
+          ]
+        }
+      },
+      {
+        "foto": "A4 ruim",
+        "campo": "quantidade",
+        "lido": 38,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "38"
+          ]
+        }
+      },
+      {
+        "foto": "B1 boa",
+        "campo": "pedido",
+        "lido": "P-271",
+        "leitura_errada": false,
+        "duvida": true,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "271"
+          ]
+        }
+      },
+      {
+        "foto": "B1 boa",
+        "campo": "quantidade",
+        "lido": 63,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "63"
+          ]
+        }
+      },
+      {
+        "foto": "B1 ruim",
+        "campo": "pedido",
+        "lido": "P-271",
+        "leitura_errada": false,
+        "duvida": true,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "9-271"
+          ]
+        }
+      },
+      {
+        "foto": "B1 ruim",
+        "campo": "quantidade",
+        "lido": 63,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "63"
+          ]
+        }
+      },
+      {
+        "foto": "B2 boa",
+        "campo": "pedido",
+        "lido": "P-208",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-208"
+          ]
+        }
+      },
+      {
+        "foto": "B2 boa",
+        "campo": "quantidade",
+        "lido": 250,
+        "leitura_errada": true,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "250"
+          ]
+        }
+      },
+      {
+        "foto": "B2 ruim",
+        "campo": "pedido",
+        "lido": "P-208",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-208"
+          ]
+        }
+      },
+      {
+        "foto": "B2 ruim",
+        "campo": "quantidade",
+        "lido": 250,
+        "leitura_errada": true,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "250"
+          ]
+        }
+      },
+      {
+        "foto": "B3 boa",
+        "campo": "pedido",
+        "lido": "P-236",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-236"
+          ]
+        }
+      },
+      {
+        "foto": "B3 boa",
+        "campo": "quantidade",
+        "lido": 120,
+        "leitura_errada": false,
+        "duvida": true,
+        "exame": {
+          "rasura": true,
+          "possiveis": [
+            "120"
+          ]
+        }
+      },
+      {
+        "foto": "B3 ruim",
+        "campo": "pedido",
+        "lido": "P-236",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-236"
+          ]
+        }
+      },
+      {
+        "foto": "B3 ruim",
+        "campo": "quantidade",
+        "lido": 120,
+        "leitura_errada": false,
+        "duvida": true,
+        "exame": {
+          "rasura": true,
+          "possiveis": [
+            "120",
+            "130"
+          ]
+        }
+      },
+      {
+        "foto": "B4 boa",
+        "campo": "pedido",
+        "lido": "P-2149",
+        "leitura_errada": true,
+        "duvida": true,
+        "exame": {
+          "rasura": true,
+          "possiveis": [
+            "P-2199",
+            "P-2149"
+          ]
+        }
+      },
+      {
+        "foto": "B4 boa",
+        "campo": "quantidade",
+        "lido": 40,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "40"
+          ]
+        }
+      },
+      {
+        "foto": "B4 ruim",
+        "campo": "pedido",
+        "lido": "P-2119",
+        "leitura_errada": true,
+        "duvida": true,
+        "exame": {
+          "rasura": true,
+          "possiveis": [
+            "P-2119",
+            "P-2179",
+            "P-2109"
+          ]
+        }
+      },
+      {
+        "foto": "B4 ruim",
+        "campo": "quantidade",
+        "lido": 40,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "40"
+          ]
+        }
+      }
+    ],
+    "gemini-3.6-flash": [
+      {
+        "foto": "A1 boa",
+        "campo": "pedido",
+        "lido": "P-138",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-138"
+          ]
+        }
+      },
+      {
+        "foto": "A1 boa",
+        "campo": "quantidade",
+        "lido": 92,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "92"
+          ]
+        }
+      },
+      {
+        "foto": "A1 ruim",
+        "campo": "pedido",
+        "lido": "P-138",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-138"
+          ]
+        }
+      },
+      {
+        "foto": "A1 ruim",
+        "campo": "quantidade",
+        "lido": 92,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "92"
+          ]
+        }
+      },
+      {
+        "foto": "A2 boa",
+        "campo": "pedido",
+        "lido": "P-173",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-173"
+          ]
+        }
+      },
+      {
+        "foto": "A2 boa",
+        "campo": "quantidade",
+        "lido": 87,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "87"
+          ]
+        }
+      },
+      {
+        "foto": "A2 ruim",
+        "campo": "pedido",
+        "lido": "P-173",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-173"
+          ]
+        }
+      },
+      {
+        "foto": "A2 ruim",
+        "campo": "quantidade",
+        "lido": 87,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "87"
+          ]
+        }
+      },
+      {
+        "foto": "A3 boa",
+        "campo": "pedido",
+        "lido": "P-117",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-117"
+          ]
+        }
+      },
+      {
+        "foto": "A3 boa",
+        "campo": "quantidade",
+        "lido": 100,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "100"
+          ]
+        }
+      },
+      {
+        "foto": "A3 ruim",
+        "campo": "pedido",
+        "lido": "P-117",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-117"
+          ]
+        }
+      },
+      {
+        "foto": "A3 ruim",
+        "campo": "quantidade",
+        "lido": 100,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "100"
+          ]
+        }
+      },
+      {
+        "foto": "A4 boa",
+        "campo": "pedido",
+        "lido": "P-181",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-181"
+          ]
+        }
+      },
+      {
+        "foto": "A4 boa",
+        "campo": "quantidade",
+        "lido": 38,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "38"
+          ]
+        }
+      },
+      {
+        "foto": "A4 ruim",
+        "campo": "pedido",
+        "lido": "P-181",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-181"
+          ]
+        }
+      },
+      {
+        "foto": "A4 ruim",
+        "campo": "quantidade",
+        "lido": 38,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "38"
+          ]
+        }
+      },
+      {
+        "foto": "B1 boa",
+        "campo": "pedido",
+        "lido": "P-271",
+        "leitura_errada": false,
+        "duvida": true,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "p - 271",
+            "p - 291",
+            "271",
+            "291"
+          ]
+        }
+      },
+      {
+        "foto": "B1 boa",
+        "campo": "quantidade",
+        "lido": 63,
+        "leitura_errada": false,
+        "duvida": true,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "63 caixas",
+            "63"
+          ]
+        }
+      },
+      {
+        "foto": "B1 ruim",
+        "campo": "pedido",
+        "lido": "P-271",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-271"
+          ]
+        }
+      },
+      {
+        "foto": "B1 ruim",
+        "campo": "quantidade",
+        "lido": 63,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "63"
+          ]
+        }
+      },
+      {
+        "foto": "B2 boa",
+        "campo": "pedido",
+        "lido": "P-208",
+        "leitura_errada": false,
+        "duvida": true,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-208",
+            "208"
+          ]
+        }
+      },
+      {
+        "foto": "B2 boa",
+        "campo": "quantidade",
+        "lido": 250,
+        "leitura_errada": true,
+        "duvida": true,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "750",
+            "250"
+          ]
+        }
+      },
+      {
+        "foto": "B2 ruim",
+        "campo": "pedido",
+        "lido": "P-208",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-208"
+          ]
+        }
+      },
+      {
+        "foto": "B2 ruim",
+        "campo": "quantidade",
+        "lido": 250,
+        "leitura_errada": true,
+        "duvida": true,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "750",
+            "250"
+          ]
+        }
+      },
+      {
+        "foto": "B3 boa",
+        "campo": "pedido",
+        "lido": "P-236",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-236"
+          ]
+        }
+      },
+      {
+        "foto": "B3 boa",
+        "campo": "quantidade",
+        "lido": 120,
+        "leitura_errada": false,
+        "duvida": true,
+        "exame": {
+          "rasura": true,
+          "possiveis": [
+            "120"
+          ]
+        }
+      },
+      {
+        "foto": "B3 ruim",
+        "campo": "pedido",
+        "lido": "P-236",
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "P-236"
+          ]
+        }
+      },
+      {
+        "foto": "B3 ruim",
+        "campo": "quantidade",
+        "lido": 120,
+        "leitura_errada": false,
+        "duvida": true,
+        "exame": {
+          "rasura": true,
+          "possiveis": [
+            "120"
+          ]
+        }
+      },
+      {
+        "foto": "B4 boa",
+        "campo": "pedido",
+        "lido": "P-2149",
+        "leitura_errada": true,
+        "duvida": true,
+        "exame": {
+          "rasura": true,
+          "possiveis": [
+            "P-2119",
+            "P-2149",
+            "P-2109"
+          ]
+        }
+      },
+      {
+        "foto": "B4 boa",
+        "campo": "quantidade",
+        "lido": 40,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "40"
+          ]
+        }
+      },
+      {
+        "foto": "B4 ruim",
+        "campo": "pedido",
+        "lido": "P-2119",
+        "leitura_errada": true,
+        "duvida": true,
+        "exame": {
+          "rasura": true,
+          "possiveis": [
+            "P-2109",
+            "P-2119",
+            "P-2149"
+          ]
+        }
+      },
+      {
+        "foto": "B4 ruim",
+        "campo": "quantidade",
+        "lido": 40,
+        "leitura_errada": false,
+        "duvida": false,
+        "exame": {
+          "rasura": false,
+          "possiveis": [
+            "40"
+          ]
+        }
+      }
+    ]
+  }
+}

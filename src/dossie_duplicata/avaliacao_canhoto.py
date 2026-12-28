@@ -6,7 +6,7 @@ As fotos ficam fora do repositório, em uma pasta `fotos` ao lado dele.
 import argparse
 import json
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import datetime
 from difflib import SequenceMatcher
 from enum import Enum
@@ -28,6 +28,7 @@ from dossie_duplicata.inspetor import (
     inspecionar,
     merece_duvida,
     mostrar_foto_ao_inspetor,
+    so_algarismos,
 )
 from dossie_duplicata.modelos import LeituraAnotacao, Problema
 
@@ -192,6 +193,40 @@ def mostrar_cascata(resultados: list[dict]) -> None:
     print(f"  vazios, que sempre vão para uma pessoa: {vazios}")
 
 
+def recontar(fotos: list[dict], gabaritos: list[Gabarito]) -> list[dict]:
+    """Dá as notas de novo, com as respostas já guardadas e o gabarito conferido no papel.
+
+    Não chama a IA. Compara só os algarismos, como o resto do sistema: "P. 357." e "P-357"
+    são a mesma leitura.
+    """
+    por_canhoto = {gabarito.canhoto: gabarito for gabarito in gabaritos}
+    recontadas = []
+    for foto in fotos:
+        gabarito = por_canhoto[foto["canhoto"]]
+        copia = LeituraCanhoto.model_validate(foto["copia"])
+        leitura = foto["leitura"] and LeituraAnotacao.model_validate(foto["leitura"])
+        esperado = asdict(gabarito) | {"problema": gabarito.problema.value}
+        esperado.pop("canhoto")
+        recontadas.append(
+            foto
+            | {
+                "esperado": esperado,
+                "nota_pedido": nota_dos_algarismos(copia.pedido, gabarito.pedido).value,
+                "nota_quantidade": nota_dos_algarismos(
+                    copia.quantidade_recebida, gabarito.quantidade
+                ).value,
+                "semelhanca": round(semelhanca(copia.observacao, gabarito.observacao), 2),
+                "problema_certo": entendeu_o_problema(copia, leitura, gabarito),
+            }
+        )
+    return recontadas
+
+
+def nota_dos_algarismos(lido: str | int | None, esperado: str | int) -> NotaCampo:
+    """Dá a nota sem ligar para letras, pontos e traços em volta do número."""
+    return dar_nota(None if lido is None else so_algarismos(lido), so_algarismos(esperado))
+
+
 def versoes(grupo: Grupo) -> dict:
     """O que identifica uma medição. Mudou algo aqui, as fotos já medidas não valem mais."""
     return {
@@ -255,7 +290,17 @@ def medir_grupo(grupo: Grupo, medir_foto: Callable = medir) -> list[dict] | None
 if __name__ == "__main__":
     opcoes = argparse.ArgumentParser(description="Mede a leitura de canhotos fotografados.")
     opcoes.add_argument("--final", action="store_true", help="usa as fotos finais, uma vez só")
-    grupo_escolhido = Grupo.FINAL if opcoes.parse_args().final else Grupo.AJUSTE
+    opcoes.add_argument("--recontar", type=Path, help="refaz as notas de uma medição já salva")
+    escolhas = opcoes.parse_args()
+    if escolhas.recontar:
+        medicao = json.loads(escolhas.recontar.read_text(encoding="utf-8"))
+        medicao["fotos"] = recontar(medicao["fotos"], carregar_gabarito(Grupo(medicao["grupo"])))
+        mostrar(medicao["fotos"])
+        corrigido = PASTA_RESULTADOS / f"conferido_{escolhas.recontar.name}"
+        guardar(corrigido, medicao | {"recontado_de": escolhas.recontar.name})
+        opcoes.exit(0, f"\nSalvo em {corrigido.relative_to(RAIZ)}\n")
+
+    grupo_escolhido = Grupo.FINAL if escolhas.final else Grupo.AJUSTE
     if grupo_escolhido == Grupo.FINAL:
         if list(PASTA_RESULTADOS.glob("canhoto_final_*.json")):
             opcoes.exit(1, "A medição final das fotos já foi feita. Ela só vale uma vez.\n")

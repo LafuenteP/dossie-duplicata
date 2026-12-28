@@ -152,3 +152,16 @@ def test_papel_sem_observacao_esta_certo_quando_nada_e_inventado():
 def test_observacao_que_existe_e_nao_foi_lida_continua_sendo_erro():
     escrita = avaliacao_canhoto.Gabarito("X2", "P-100", 10, "tudo ok", Problema.NENHUM)
     assert not avaliacao_canhoto.entendeu_o_problema(LeituraCanhoto(), None, escrita)
+
+
+def test_recontar_usa_o_gabarito_conferido_e_so_os_algarismos():
+    foto = {
+        "canhoto": "X3",
+        "copia": {"pedido": "P. 357.", "quantidade_recebida": 77, "observacao": None},
+        "leitura": None,
+    }
+    conferido = avaliacao_canhoto.Gabarito("X3", "P-357", 71, "", Problema.NENHUM)
+    (recontada,) = avaliacao_canhoto.recontar([foto], [conferido])
+    assert recontada["nota_pedido"] == "certo"
+    assert recontada["nota_quantidade"] == "errado"
+    assert recontada["problema_certo"]
