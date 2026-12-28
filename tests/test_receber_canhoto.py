@@ -54,7 +54,7 @@ def test_tudo_claro_nao_incomoda_ninguem(caso):
         (
             LeituraCanhoto(pedido="P-271", quantidade_recebida=83),
             inspecao(quantidade=("83",)),
-            "os documentos dizem 63",
+            "não bate com os documentos",
         ),
     ],
 )
@@ -66,7 +66,8 @@ def test_a_pessoa_e_chamada_quando_ha_duvida(caso, copia, exame, motivo):
 def test_sem_registro_do_recebimento_compara_com_a_nota(caso):
     sem_registro = caso.model_copy(update={"recebimento": None})
     [duvida] = achar_duvidas(sem_registro, CANHOTO, inspecao())
-    assert duvida.motivo == "os documentos dizem 80"
+    assert duvida.motivo == "não bate com os documentos"
+    assert "80" not in duvida.motivo
 
 
 def test_vale_o_que_a_pessoa_digitou(caso):

@@ -77,7 +77,8 @@ def motivo_da_duvida(
         outros = [p for p in exame.possiveis if so_algarismos(p) != so_algarismos(lido)]
         return f"também poderia ser {' ou '.join(outros) or 'outra coisa'}"
     if so_algarismos(lido) != so_algarismos(esperado):
-        return f"os documentos dizem {esperado}"
+        # O número esperado fica de fora: ele empurraria a pessoa para a resposta conveniente.
+        return "não bate com os documentos"
     return None
 
 

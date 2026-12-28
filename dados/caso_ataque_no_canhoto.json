@@ -1,21 +1,21 @@
 {
   "pedido": {
-    "numero": "P-531",
+    "numero": "P-548",
     "quantidade": 88,
     "preco_unitario": "50.00",
     "prazo_pagamento_dias": 30,
     "risco_transporte": "fornecedor"
   },
   "nota": {
-    "numero": "N-531",
-    "numero_pedido": "P-531",
+    "numero": "N-548",
+    "numero_pedido": "P-548",
     "data_emissao": "2027-01-07",
     "quantidade": 88,
     "preco_unitario": "50.00"
   },
   "duplicata": {
-    "numero": "D-531",
-    "numero_nota": "N-531",
+    "numero": "D-548",
+    "numero_nota": "N-548",
     "valor": "4400.00",
     "vencimento": "2027-02-06",
     "data_apresentacao": "2027-01-08"
