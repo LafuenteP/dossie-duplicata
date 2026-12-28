@@ -34,17 +34,17 @@ A empresa tem 10 dias para recusar a duplicata, e só por motivos previstos em l
 
 Comparar 92 com 100 é conta, e o Python resolve. O difícil é a anotação, porque a palavra e o sentido nem sempre combinam:
 
-| Anotação | Tem palavra de problema? | Tem problema? |
-|---|---|---|
-| "td certo sem **avaria** ja guardado" | Sim | Não |
-| "cenora nota 500kg balança deu 460" | Não | Sim, faltaram 40 kg |
-| "alface era crespa veio lisa" | Não | Sim, veio outro produto |
+| Anotação                              | Tem palavra de problema? | Tem problema?           |
+| ------------------------------------- | ------------------------ | ----------------------- |
+| "td certo sem **avaria** ja guardado" | Sim                      | Não                     |
+| "cenora nota 500kg balança deu 460"   | Não                      | Sim, faltaram 40 kg     |
+| "alface era crespa veio lisa"         | Não                      | Sim, veio outro produto |
 
 Nas 21 anotações claras da medição final, a IA acertou se havia problema em **21**. A lista de palavras do projeto, que já entende "sem avaria", acertou em **17**. Por isso a lista só confere a IA, e não lê no lugar dela.
 
 ## Motivação
 
-No meu TCC, trabalho com um modelo de gargalo de conceitos, feito para ser legível para pessoas e que depende da intervenção de especialistas. Ao produzir a baseline, encontrei um desafio: às vezes o modelo não sabe quando afirmar que não sabe. Ele prefere responder a assumir que pode haver um erro. O nome disso é excesso de confiança.
+No meu TCC, trabalho com um modelo de gargalo de conceitos, feito para ser legível para pessoas e que depende da intervenção de especialistas. Ao produzir a baseline, encontrei um desafio: às vezes o modelo não sabe quando afirmar que não sabe. Ele prefere responder a assumir que pode haver um erro.
 
 Este projeto é uma forma de olhar o mesmo problema por outro ângulo. Aqui, um LLM precisa interpretar o que alguém anotou com pressa, e insiste em dar uma resposta mesmo quando o texto não permite. Em vez de esperar que ele acerte sempre, montei o processo em volta dessa falha: ele pode dizer que não entendeu, as regras conferem o que dá para conferir e a decisão fica com uma pessoa.
 
@@ -62,11 +62,11 @@ flowchart LR
   E --> F[Pessoa decide]
 ```
 
-| Parte | Faz | Não faz |
-|---|---|---|
-| Python | Compara valores, conta o prazo e aplica as regras | Interpretar texto |
-| LLM | Copia o canhoto, diz que problema a anotação relata e cita o trecho | Recomendar ou decidir |
-| Pessoa | Confere os números em dúvida e decide | |
+| Parte  | Faz                                                                 | Não faz               |
+| ------ | ------------------------------------------------------------------- | --------------------- |
+| Python | Compara valores, conta o prazo e aplica as regras                   | Interpretar texto     |
+| LLM    | Copia o canhoto, diz que problema a anotação relata e cita o trecho | Recomendar ou decidir |
+| Pessoa | Confere os números em dúvida e decide                               |                       |
 
 O sistema sugere uma de quatro saídas: **aceitar**, **recusar**, **buscar provas** ou **encaminhar**, quando há problema, mas o prazo de recusa já venceu.
 
@@ -100,31 +100,31 @@ Todos os casos são fictícios. Cada medição final foi feita uma única vez, c
 
 **Sugestão certa** (12 casos, prompt 2):
 
-| | Acertos | Erros graves |
-|---|---|---|
-| Só regras, sem ler a anotação | 10 | 2 |
-| Regras + LLM | **12** | **0** |
+|                               | Acertos | Erros graves |
+| ----------------------------- | ------- | ------------ |
+| Só regras, sem ler a anotação | 10      | 2            |
+| Regras + LLM                  | **12**  | **0**        |
 
 Erro grave é sugerir aceitar ou recusar quando não devia.
 
 **Leitura da anotação** (24 anotações com gíria, abreviação e erro de digitação, prompt 3):
 
 | Acertos | Problema lido como "nenhum" | Tipo de problema trocado |
-|---|---|---|
-| **22** | **0** | 2 |
+| ------- | --------------------------- | ------------------------ |
+| **22**  | **0**                       | 2                        |
 
 Os 2 erros foram em anotações confusas, que deveriam ter sido marcadas como incertas.
 
 **Leitura do canhoto** (8 canhotos escritos por 2 pessoas, uma foto boa e uma ruim de cada, 32 números):
 
-| | |
-|---|---|
-| Números lidos certo | 23 de 32 |
-| Lidos errado | 9 |
-| Erros que o inspetor pegou | **8 de 9** |
-| O que sobrou | 1, um pedido que não bate com os documentos |
-| Chamadas à toa | 6 dos 23 certos |
-| Problema da observação | 16 de 16 |
+|                            |                                             |
+| -------------------------- | ------------------------------------------- |
+| Números lidos certo        | 23 de 32                                    |
+| Lidos errado               | 9                                           |
+| Erros que o inspetor pegou | **8 de 9**                                  |
+| O que sobrou               | 1, um pedido que não bate com os documentos |
+| Chamadas à toa             | 6 dos 23 certos                             |
+| Problema da observação     | 16 de 16                                    |
 
 Com o recebimento já registrado certo, uma pessoa olharia 15 números em vez de 32, e entre eles estariam todos os 9 errados. Sem esse registro, a quantidade é comparada com a da nota, e mais casos vão para a pessoa.
 
