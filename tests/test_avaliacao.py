@@ -41,3 +41,10 @@ def test_so_regras_erra_os_dois_casos_que_dependem_da_anotacao():
     ajuste = [caso for caso in CASOS if caso.grupo == Grupo.AJUSTE]
     errados = [r.teste.id for r in avaliar(ajuste, ler_sem_llm) if r.nota != Nota.ACERTO]
     assert errados == [22, 29]
+
+
+def test_com_a_ia_fora_do_ar_nenhum_erro_e_grave():
+    # Sem leitura, a dúvida vira revisão por uma pessoa. Os números estão nas conclusões do README.
+    notas = [resultado.nota for resultado in avaliar(CASOS, lambda anotacao: None)]
+    assert notas.count(Nota.ACERTO) == 26
+    assert Nota.ERRO_GRAVE not in notas
